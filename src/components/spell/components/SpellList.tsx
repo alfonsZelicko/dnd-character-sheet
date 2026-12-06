@@ -79,7 +79,7 @@ const SpellSlotUsageInput = memo(function SpellSlotUsageInput({ level }: SpellSl
           setSpellSlots((slots) => setSpellLevelUsage(slots, level, Number.isFinite(value) ? value : 0));
         },
       }}
-      StyledLabelProps={{ sx: { fontWeight: 400, fontFamily: 'Special Elite' } }}
+      StyledLabelProps={{ sx: { fontWeight: 600, fontFamily: 'Special Elite' } }}
     />
   );
 });
@@ -103,9 +103,11 @@ export const SpellList = memo(function ({ level }: SpellListProps) {
     >
       <SpellSlotUsageInput level={level} />
       <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, mt: 1, width: '100%', minWidth: 0 }}>
-        {spells.map((spell) => (
-          <SpellListItem key={spell.name} level={level} spell={spell} />
-        ))}
+        {[...spells]
+          .sort((a, b) => a.name.localeCompare(b.name))
+          .map((spell) => (
+            <SpellListItem key={spell.name} level={level} spell={spell} />
+          ))}
       </Box>
     </Box>
   );

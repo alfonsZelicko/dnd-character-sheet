@@ -1,10 +1,22 @@
-import { Box, Checkbox, Tooltip, Typography } from '@mui/material';
+import { Box, Checkbox, SxProps, Tooltip, Typography } from '@mui/material';
 import { useSetAtom } from 'jotai';
 import React, { memo } from 'react';
 import { getSpellByName, knownSpellsAtom, selectedSpellAtom } from '../atoms';
 import { schoolIconConfig, SchoolName, SpellListItemProps } from '../types';
 import { RemoveButton } from '../../shared';
 import CheckBoxOutlinedIcon from '@mui/icons-material/CheckBoxOutlined';
+
+const spellNameSx = (isPrepared: boolean): SxProps => ({
+  flex: 1,
+  minWidth: 0,
+  overflow: 'hidden',
+  textOverflow: 'ellipsis',
+  whiteSpace: 'nowrap',
+  color: isPrepared ? '--app-main-color' : 'text.disabled',
+  fontWeight: 400,
+  cursor: 'pointer',
+  '&:hover': { fontWeight: 600 },
+});
 
 export const SpellListItem = memo(function SpellListItem({ level, spell }: SpellListItemProps) {
   const setKnownSpells = useSetAtom(knownSpellsAtom);
@@ -38,17 +50,7 @@ export const SpellListItem = memo(function SpellListItem({ level, spell }: Spell
         </Tooltip>
       )}
       <Typography
-        sx={{
-          flex: 1,
-          minWidth: 0,
-          overflow: 'hidden',
-          textOverflow: 'ellipsis',
-          whiteSpace: 'nowrap',
-          color: isPrepared ? '--app-main-color' : 'text.disabled',
-          fontWeight: 400,
-          cursor: 'pointer',
-          '&:hover': { fontWeight: 600 },
-        }}
+        sx={spellNameSx(isPrepared)}
         onClick={() =>
           setSelectedSpell(
             getSpellByName(spell.name, level) ?? {
@@ -77,6 +79,7 @@ export const SpellListItem = memo(function SpellListItem({ level, spell }: Spell
           }
         }}
         aria-label={`Show details for ${spell.name}`}
+        title={spell.name}
       >
         {spell.name}
       </Typography>

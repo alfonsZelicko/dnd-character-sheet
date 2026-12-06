@@ -147,14 +147,16 @@ export const SpellDetail = () => {
   if (!spell) {
     return (
       <Box sx={{ p: 2, color: 'text.secondary' }}>
-        <ComponentLabel variant="body2">Choose a spell to see its details...</ComponentLabel>
+        <ComponentLabel variant="body2" sx={{ display: 'block !important' }}>
+          Choose a spell to see its details...
+        </ComponentLabel>
       </Box>
     );
   }
 
   const schoolConfig = spell.school ? schoolIconConfig[spell.school] : undefined;
   const SchoolIcon = schoolConfig?.Icon;
-  const classes = spell.classes?.fromClassList?.map(({ name }) => name).filter(Boolean) ?? [];
+  const classes = spell.classes?.fromClassList?.filter(({ name }) => Boolean(name)) ?? [];
   const level = Number.isFinite(spell.level) ? formatLevel(spell.level) : undefined;
   const school = spell.school ? formatSchool(spell.school) : undefined;
   const materialComponent =
@@ -209,8 +211,13 @@ export const SpellDetail = () => {
         <>
           <Divider sx={{ my: 1.5 }} />
           <Box display="flex" flexWrap="wrap" gap={0.75} sx={{ mt: 1 }}>
-            {classes.map((name) => (
-              <Chip key={name} size="small" variant="outlined" label={name} />
+            {classes.map(({ name, source }, index) => (
+              <Chip
+                key={`${source ?? 'unknown-source'}-${name}-${index}`}
+                size="small"
+                variant="outlined"
+                label={name}
+              />
             ))}
           </Box>
         </>
