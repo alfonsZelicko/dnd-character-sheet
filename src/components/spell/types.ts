@@ -32,7 +32,16 @@ export type Spell = {
       source: string;
     }[];
   };
+  entries?: SpellEntry[];
+  time?: { number?: number; unit?: string }[];
+  range?: { type?: string; distance?: { type?: string; amount?: number } };
+  components?: { v?: boolean; s?: boolean; m?: string | { text?: string } };
+  duration?: { type?: string; duration?: { type?: string; amount?: number; upTo?: boolean } }[];
+  source?: string;
+  [key: string]: unknown;
 };
+
+export type SpellEntry = string | { type?: string; name?: string; entries?: SpellEntry[]; items?: SpellEntry[]; by?: string; [key: string]: unknown };
 
 export type SpellFile = {
   spell?: Spell[];

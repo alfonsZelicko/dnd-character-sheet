@@ -1,4 +1,4 @@
-import { Autocomplete, Box, Button, TextField, Tooltip } from '@mui/material';
+import { Autocomplete, Box, Button, IconButton, TextField, Tooltip } from '@mui/material';
 import React, { memo } from 'react';
 import { useSetAtom } from 'jotai';
 import FilterIcon from '@mui/icons-material/Filter';
@@ -15,7 +15,8 @@ import Filter9PlusIcon from '@mui/icons-material/Filter9Plus';
 import { schoolIconConfig, SchoolName, Spell, SpellPickerProps } from '../types';
 import { autocompleteOptionLabelNameSx, buttonSx, spellPickerSx, textFieldSx } from '../styles';
 import { useSpellFilter } from '../hooks/useSpellFilter';
-import { knownSpellsAtom } from '../atoms';
+import { knownSpellsAtom, selectedSpellAtom } from '../atoms';
+import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
 const getSpellLabel = (option: Spell) => `${option.name}`;
 
@@ -38,6 +39,7 @@ const levelIcons = [
 export const SpellPicker = memo(function SpellPicker({ ...restProps }: SpellPickerProps) {
   const { options, inputValue, selectedSpell, handleInputChange, handleChange, reset } = useSpellFilter();
   const setKnownSpells = useSetAtom(knownSpellsAtom);
+  const setSelectedSpell = useSetAtom(selectedSpellAtom);
 
   const passThroughFilterOptions = <T,>(options: T[]) => options;
 
@@ -89,6 +91,19 @@ export const SpellPicker = memo(function SpellPicker({ ...restProps }: SpellPick
                   {option.name}
                 </Box>
                 {LevelIcon ? <LevelIcon /> : option.level}
+                <Tooltip title={`Show details for ${option.name}`}>
+                  <IconButton
+                    size="small"
+                    aria-label={`Show details for ${option.name}`}
+                    onMouseDown={(event) => event.preventDefault()}
+                    onClick={(event) => {
+                      event.stopPropagation();
+                      setSelectedSpell(option);
+                    }}
+                  >
+                    <InfoOutlinedIcon fontSize="small" />
+                  </IconButton>
+                </Tooltip>
               </Box>
             </li>
           );

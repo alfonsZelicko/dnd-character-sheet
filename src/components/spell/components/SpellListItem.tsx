@@ -1,13 +1,14 @@
 import { Box, Checkbox, Tooltip, Typography } from '@mui/material';
 import { useSetAtom } from 'jotai';
 import React, { memo } from 'react';
-import { knownSpellsAtom } from '../atoms';
+import { getSpellByName, knownSpellsAtom, selectedSpellAtom } from '../atoms';
 import { schoolIconConfig, SchoolName, SpellListItemProps } from '../types';
 import { RemoveButton } from '../../shared';
 import CheckBoxOutlinedIcon from '@mui/icons-material/CheckBoxOutlined';
 
 export const SpellListItem = memo(function SpellListItem({ level, spell }: SpellListItemProps) {
   const setKnownSpells = useSetAtom(knownSpellsAtom);
+  const setSelectedSpell = useSetAtom(selectedSpellAtom);
 
   const removeSpell = () => {
     setKnownSpells((currentSpells) => {
@@ -44,7 +45,38 @@ export const SpellListItem = memo(function SpellListItem({ level, spell }: Spell
           textOverflow: 'ellipsis',
           whiteSpace: 'nowrap',
           color: isPrepared ? '--app-main-color' : 'text.disabled',
+          fontWeight: 400,
+          cursor: 'pointer',
+          '&:hover': { fontWeight: 600 },
         }}
+        onClick={() =>
+          setSelectedSpell(
+            getSpellByName(spell.name, level) ?? {
+              name: spell.name,
+              searchName: spell.name.toLowerCase(),
+              level,
+              school: spell.school,
+              classes: { fromClassList: [] },
+            }
+          )
+        }
+        role="button"
+        tabIndex={0}
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            setSelectedSpell(
+              getSpellByName(spell.name, level) ?? {
+                name: spell.name,
+                searchName: spell.name.toLowerCase(),
+                level,
+                school: spell.school,
+                classes: { fromClassList: [] },
+              }
+            );
+          }
+        }}
+        aria-label={`Show details for ${spell.name}`}
       >
         {spell.name}
       </Typography>

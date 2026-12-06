@@ -1,9 +1,16 @@
 import { Box, Grid2 as Grid } from '@mui/material';
 import React from 'react';
-import { knownSpellsAtom, SpellList, SpellPicker, SpellSlotCounter, spellSlotsAtom } from '../../components/spell';
+import {
+  knownSpellsAtom,
+  SpellDetail,
+  SpellList,
+  SpellPicker,
+  SpellSlotCounter,
+  spellSlotsAtom,
+} from '../../components/spell';
 import { atom, useAtomValue } from 'jotai';
 import { selectAtom } from 'jotai/utils';
-import { HitDices, RestControls, SpellAttack, SpellSave } from '../../components';
+import { RestControls, SpellAttack, SpellSave, StyledPaper } from '../../components';
 
 const spellLevelsAtom = selectAtom(
   atom((get) => {
@@ -28,9 +35,16 @@ export const SpellsPage = () => {
       sx={{ height: { xs: 'auto', md: 'calc(100dvh - 81px)' }, minHeight: 0, alignContent: 'flex-start' }}
       spacing={1}
     >
-      <Grid size={{ xs: 12, md: 3 }}>
-        <Box display="flex" flexDirection="column" gap={1}>
-          <SpellPicker fullWidth />
+      <Grid
+        size={{ xs: 12, md: 3 }}
+        sx={{
+          display: { xs: 'block', md: 'flex' },
+          flexDirection: 'column',
+          minHeight: 0,
+          height: { xs: 'auto', md: '100%' },
+        }}
+      >
+        <Box display="flex" flexDirection="column" gap={1} sx={{ pb: 2 }}>
           <Grid container size={12} spacing={1}>
             <Grid size={6}>
               <SpellAttack />
@@ -39,9 +53,31 @@ export const SpellsPage = () => {
               <SpellSave />
             </Grid>
           </Grid>
-          <SpellSlotCounter />
-          <HitDices />
-          <RestControls ButtonProps={{ variant: 'outlined' }} />
+          <Grid container size={12} spacing={1.5}>
+            <Grid size={{ xs: 12, md: 10 }}>
+              <SpellSlotCounter />
+            </Grid>
+            {/*<HitDices />*/}
+            <RestControls
+              ButtonProps={{ variant: 'outlined' }}
+              direction={{ xs: 'row', md: 'column' }}
+              size={{ xs: 12, md: 2 }}
+            />
+          </Grid>
+          <SpellPicker fullWidth />
+        </Box>
+        <Box
+          display="flex"
+          flexDirection="column"
+          component={StyledPaper}
+          sx={{
+            flex: { xs: 'initial', md: 1 },
+            maxHeight: { xs: 'none', md: '100%' },
+            minHeight: 0,
+            overflowY: 'auto',
+          }}
+        >
+          <SpellDetail />
         </Box>
       </Grid>
       <Grid size={{ xs: 12, md: 9 }} sx={{ height: { xs: 'auto', md: '100%' }, minHeight: 0 }}>
