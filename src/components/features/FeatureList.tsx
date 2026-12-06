@@ -34,7 +34,11 @@ export const FeatureList = ({ restMode = 'global-controls' }: { restMode?: RestM
         <FeatureItem featureAtom={featureAtom} key={index} />
       ))}
       {(restMode === 'local-controls' || restMode === 'global-controls') && (
-        <RestControls mode={restMode} onRest={restMode === 'local-controls' ? resetFeatures : undefined} />
+        <RestControls
+          wrapperSx={{ pt: 2 }}
+          mode={restMode}
+          onRest={restMode === 'local-controls' ? resetFeatures : undefined}
+        />
       )}
       <ComponentLabel>Features</ComponentLabel>
     </Grid>

@@ -113,7 +113,11 @@ export const SpellSlotCounter = ({
         {children}
       </ResourceCounter>
       {(restMode === 'local-controls' || restMode === 'global-controls') && (
-        <RestControls mode={restMode} onRest={restMode === 'local-controls' ? resetSpellSlots : undefined} />
+        <RestControls
+          mode={restMode}
+          onRest={restMode === 'local-controls' ? resetSpellSlots : undefined}
+          direction={{ xs: 'row', md: 'column' }}
+        />
       )}
     </>
   );
