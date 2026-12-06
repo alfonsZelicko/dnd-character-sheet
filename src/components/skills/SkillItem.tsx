@@ -5,10 +5,10 @@ import { StandardNumberInput } from '../shared';
 import { useAtom, useAtomValue } from 'jotai';
 import { getAbilityAtom, getAbilityFullName } from '../abilities/atoms';
 import { skillAtom } from './atoms';
-import { calculateAbilityModifier, formatWithPlusSign } from '../../features/utils';
+import { calculateAbilityModifier, formatWithPlusSign } from '../../features';
 import { ExpertiseAndProficiency } from './ExpertiseAndProficiency';
 import { SkillItemProps } from './types';
-import CasinoIcon from '@mui/icons-material/Casino';
+import CasinoTwoToneIcon from '@mui/icons-material/CasinoTwoTone';
 import CasinoOutlinedIcon from '@mui/icons-material/CasinoOutlined';
 import IndeterminateCheckBoxOutlinedIcon from '@mui/icons-material/IndeterminateCheckBoxOutlined';
 import { proficiencyBonusAtom } from '../simple-components';
@@ -74,7 +74,7 @@ export const SkillItem = React.memo(({ skillName, type = 'basic' }: SkillItemPro
             size={'small'}
             name={'advantage'}
             icon={<CasinoOutlinedIcon />}
-            checkedIcon={<CasinoIcon />}
+            checkedIcon={<CasinoTwoToneIcon />}
             indeterminateIcon={<IndeterminateCheckBoxOutlinedIcon />}
             onChange={handleChange}
             checked={advantage === true}

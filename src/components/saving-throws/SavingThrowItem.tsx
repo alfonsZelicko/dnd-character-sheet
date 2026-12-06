@@ -1,12 +1,11 @@
 import { getAbilityAtom, getAbilityFullName } from '../abilities/atoms';
-import { useAtom } from 'jotai/index';
+import { useAtom, useAtomValue } from 'jotai';
 import { Box, Checkbox, Grid2 as Grid, Grid2Props, Tooltip, Typography } from '@mui/material';
 import BookOutlinedIcon from '@mui/icons-material/BookOutlined';
-import BookIcon from '@mui/icons-material/Book';
+import BookTwoToneIcon from '@mui/icons-material/BookTwoTone';
 import { StandardNumberInput, StyledStandardTextField } from '../shared';
 import React, { ChangeEvent, useMemo } from 'react';
-import { useAtomValue } from 'jotai';
-import { calculateAbilityModifier, formatWithPlusSign } from '../../features/utils';
+import { calculateAbilityModifier, formatWithPlusSign } from '../../features';
 import { Abilities } from '../abilities/types';
 import { proficiencyBonusAtom } from '../simple-components';
 
@@ -35,7 +34,7 @@ export const SavingThrowItem = ({ ability: _ability, WrapperProps }: SavingThrow
           checked={proficiency}
           onChange={handleAbProfChance}
           icon={<BookOutlinedIcon />}
-          checkedIcon={<BookIcon />}
+          checkedIcon={<BookTwoToneIcon />}
         />
       </Tooltip>
       <StyledStandardTextField
