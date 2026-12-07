@@ -2,7 +2,7 @@ import React from 'react';
 import { NumberInputWrapper } from './NumberInputWrapper';
 import { InputPlacement, NumberLabelInputProps } from './types';
 import { StyledLabel } from '../text-input';
-import { dottedBorder, mergeSx } from '../../../utils';
+import { dottedBorder, MainContentColor, mergeSx } from '../../../utils';
 import { SxProps, Theme } from '@mui/material';
 
 const getPlacementSx = (inputPlacement: InputPlacement): SxProps<Theme> => {
@@ -21,8 +21,9 @@ export const NumberLabelInput = ({
   label,
   size,
   inputPlacement = 'left',
+  ...restProps
 }: NumberLabelInputProps) => (
-  <NumberInputWrapper size={size} inputPlacement={inputPlacement} NumberInputProps={NumberInputProps}>
+  <NumberInputWrapper size={size} inputPlacement={inputPlacement} NumberInputProps={NumberInputProps} {...restProps}>
     <StyledLabel
       variant="body1"
       {...StyledLabelProps}
@@ -34,6 +35,7 @@ export const NumberLabelInput = ({
           height: '3rem',
           padding: '6px',
           alignContent: 'center',
+          backgroundColor: MainContentColor,
         },
         StyledLabelProps?.sx || {}
       )}

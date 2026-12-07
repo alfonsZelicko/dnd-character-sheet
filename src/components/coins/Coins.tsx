@@ -1,9 +1,10 @@
 import { ComponentLabel, NumberLabelInput, StyledPaper } from '../shared';
 import React from 'react';
-import { CopperCoinsAtom, GoldCoinsAtom, SilverCoinsAtom } from './atoms';
+import { CopperCoinsAtom, GoldCoinsAtom, SilverCoinsAtom, ValuablesAtom } from './atoms';
 import { useAtom } from 'jotai';
 import { NumberInputProps } from '../shared/number-input/types';
-import { Grid2 as Grid } from '@mui/material';
+import { Grid2 as Grid, Paper } from '@mui/material';
+import { Notes } from '../notes';
 
 export const GoldCoins = (props: NumberInputProps) => {
   const [gold, setGold] = useAtom(GoldCoinsAtom);
@@ -51,9 +52,17 @@ export const CopperCoins = () => {
   );
 };
 
+export const Valuables = () => (
+  <Notes
+    atom={ValuablesAtom}
+    placeholder="Valuables & possessions"
+    WrapperProps={{ sx: { flex: 1, height: '100%' }, component: StyledPaper }}
+  />
+);
+
 export const Coins = () => {
   return (
-    <Grid container flexDirection={'row'} component={StyledPaper}>
+    <Grid container flexDirection={'row'} component={Paper} sx={{ p: 1 }}>
       <Grid container size={12} spacing={1}>
         <Grid
           size={{ xs: 6, md: 4 }}
@@ -87,6 +96,9 @@ export const Coins = () => {
           }}
         >
           <CopperCoins />
+        </Grid>
+        <Grid size={{ xs: 12 }}>
+          <Valuables />
         </Grid>
       </Grid>
       <Grid size={12}>

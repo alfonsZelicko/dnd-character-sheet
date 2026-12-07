@@ -7,24 +7,21 @@ type PageContainerProps = Grid2Props & {
   BoxProps?: BoxProps;
 };
 
+const fixedPageContainerSx = {
+  alignItems: 'center',
+  minHeight: 'calc(100vh - 49px)',
+  width: '100%',
+  display: 'flex',
+  backgroundColor: 'transparent',
+  px: 2,
+};
+
 export const PageContainer = forwardRef<HTMLDivElement, PageContainerProps>(function PageContainer(
   { children, BoxProps, ...restProps }: PageContainerProps,
   ref
 ) {
   return (
-    <Box
-      {...BoxProps}
-      sx={mergeSx(BoxProps?.sx ? BoxProps.sx : {}, {
-        alignItems: 'center',
-        minHeight: 'calc(100vh - 49px)',
-        width: '100%',
-        display: 'flex',
-        backgroundColor: 'transparent',
-        padding: 2,
-      })}
-      ref={ref}
-      {...restProps}
-    >
+    <Box {...BoxProps} sx={mergeSx(BoxProps?.sx ? BoxProps.sx : {}, fixedPageContainerSx)} ref={ref} {...restProps}>
       {children}
     </Box>
   );

@@ -28,6 +28,8 @@ export type NumberLabelInputProps = Pick<Grid2Props, 'size'> & {
   StyledLabelProps?: TypographyProps;
   label: ReactNode;
   inputPlacement?: InputPlacement;
+  incDecButtonType?: IncDecButtonAddon['incDecButtonType'];
+  SliderProps?: IncDecButtonAddon['SliderProps'];
 };
 
 export type ResponsiveStyleValue<T> =

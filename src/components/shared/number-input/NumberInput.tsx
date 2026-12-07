@@ -2,6 +2,7 @@ import React, { ChangeEvent, useState } from 'react';
 import { IncrementDecrementButtons } from './inc-dec-buttons';
 import { ActionButtonType, NumberInputProps } from './types';
 import { StyledStandardTextField, StyledTextField } from '../text-input';
+import { MainContentColor, mergeSx } from '../../../utils';
 
 const CombinedNumberInput = ({
   showIncButtons = true,
@@ -69,7 +70,19 @@ const CombinedNumberInput = ({
           SliderProps={SliderProps}
         />
       )}
-      <InputComponent onFocus={handleFocus} onBlur={handleBlur} value={value} onChange={onChange} {...restProps} />
+      <InputComponent
+        onFocus={handleFocus}
+        onBlur={handleBlur}
+        value={value}
+        onChange={onChange}
+        {...restProps}
+        sx={mergeSx(
+          {
+            backgroundColor: MainContentColor,
+          },
+          restProps.sx || {}
+        )}
+      />
     </>
   );
 };

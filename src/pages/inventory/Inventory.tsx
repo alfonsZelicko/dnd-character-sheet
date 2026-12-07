@@ -18,7 +18,7 @@ export const Inventory = () => {
   const quickSlotItems = useAtomValue(QuickSlotAtomsAtom);
 
   return (
-    <Grid container size={12} spacing={1} alignItems="stretch">
+    <Grid container size={12} spacing={2} alignItems="stretch">
       {/* coins/inventory list section*/}
       <Grid
         container
@@ -27,7 +27,7 @@ export const Inventory = () => {
         sx={{ justifyContent: 'space-between', height: 'auto' }}
       >
         <Coins />
-        <InventoryList inventoryItems={backpackItems} nameDescription={'Backpack Inventory'} />
+        <InventoryList inventoryItems={backpackItems} nameDescription={'Backpack Inventory'} maxItems={12} />
         <InventoryList inventoryItems={quickSlotItems} nameDescription={'Quick slots'} />
       </Grid>
       {/* magic items section */}
@@ -46,7 +46,7 @@ export const Inventory = () => {
         direction="column"
         wrap="nowrap"
         sx={{ alignSelf: 'stretch', minHeight: 0 }}
-        spacing={1}
+        spacing={2}
       >
         <WeaponInventory />
         <ArmorInventory />
@@ -55,7 +55,7 @@ export const Inventory = () => {
           arrayIndex={0}
           rows={0}
           placeholder="Inventory notes"
-          WrapperProps={{ sx: { flex: 1, minHeight: 0 } }}
+          WrapperProps={{ sx: { flex: 1, minHeight: 0, p: 1 } }}
         />
       </Grid>
     </Grid>

@@ -1,4 +1,4 @@
-import { atomWithStorage } from '../features/indexedDbStorage';
+import { atomWithStorage } from '../features';
 
 export type ThemeColors = {
   main: string;

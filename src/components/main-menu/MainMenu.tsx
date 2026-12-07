@@ -1,7 +1,8 @@
 import { SxProps, Tab, Theme } from '@mui/material';
-import { APP_PAGE_TABS, MainColor, usePageNavigation } from '../../utils';
+import { APP_PAGE_TABS, AppPages, MainColor, mergeSx, usePageNavigation } from '../../utils';
 import React from 'react';
 import { TabList } from '@mui/lab';
+import SettingsIcon from '@mui/icons-material/Settings';
 
 const a11yProps = (page: string) => {
   return {
@@ -33,14 +34,24 @@ export const MainMenu = () => {
       allowScrollButtonsMobile
       sx={{
         borderBottom: '1px solid ' + MainColor,
+        position: 'sticky',
+        top: 0,
+        zIndex: (theme) => theme.zIndex.appBar,
         '& .MuiTab-root': {
           flexGrow: 1,
         },
       }}
     >
-      {APP_PAGE_TABS.map(({ id, label }) => (
+      {APP_PAGE_TABS.filter((a) => a.label !== 'Options').map(({ id, label }) => (
         <Tab key={id} label={label} value={id} {...a11yProps(label)} sx={generateTabSx(page === id)} />
       ))}
+      <Tab
+        value={AppPages.Options.id}
+        {...a11yProps(AppPages.Options.label)}
+        sx={mergeSx(generateTabSx(page === AppPages.Options.id), { flexGrow: 0, maxWidth: '120px' })}
+        icon={<SettingsIcon />}
+        aria-label="Options"
+      />
     </TabList>
   );
 };

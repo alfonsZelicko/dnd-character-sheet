@@ -8,6 +8,7 @@ export type InventoryItemType = {
 
 export type InventoryListProps = {
   inventoryItems: PrimitiveAtom<InventoryItemType>[];
+  maxItems?: number;
 };
 
 export type InventoryItemProps = {

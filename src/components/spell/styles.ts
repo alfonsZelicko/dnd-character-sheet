@@ -1,10 +1,12 @@
 import { SxProps, Theme } from '@mui/material';
+import { MainContentColor } from '../../utils';
 
 export const spellPickerSx: SxProps<Theme> = {
   display: 'flex',
   alignItems: 'center',
   borderBottom: 1,
   borderColor: 'divider',
+  backgroundColor: MainContentColor,
   '& .MuiAutocomplete-root': {
     flex: 1,
   },

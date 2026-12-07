@@ -38,6 +38,7 @@ export const FeatureList = ({ restMode = 'global-controls' }: { restMode?: RestM
           wrapperSx={{ pt: 2 }}
           mode={restMode}
           onRest={restMode === 'local-controls' ? resetFeatures : undefined}
+          ButtonProps={{ variant: 'outlined' }}
         />
       )}
       <ComponentLabel>Features</ComponentLabel>

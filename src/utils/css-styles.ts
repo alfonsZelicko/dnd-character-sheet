@@ -1,7 +1,6 @@
 import { SxProps, Theme } from '@mui/material';
 import { Property } from 'csstype';
-import appBg from '../assets/app-bg.png';
-import { MainColor } from './colors';
+import { MainColor, MainContentColor } from './colors';
 
 export const ellipsisWrapper: SxProps = {
   textOverflow: 'ellipsis',
@@ -31,7 +30,8 @@ export const mergeSx = (...sxProps: (SxProps<Theme> | undefined)[]): SxProps<The
     .reduce((acc: SxProps<Theme>[], sx) => [...acc, ...(Array.isArray(sx) ? sx : [sx])], []) as SxProps<Theme>;
 
 export const scrollBackgroundSx = {
-  backgroundImage: `url(${appBg})`,
+  backgroundColor: MainContentColor,
+  // backgroundImage: `url(${appBg})`,
   backgroundSize: 'cover',
   backgroundPosition: 'center top',
   backgroundAttachment: 'fixed',

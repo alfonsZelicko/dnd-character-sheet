@@ -5,7 +5,7 @@ import { ellipsisWrapper } from '../../utils';
 import { useAtom } from 'jotai';
 import { AbilityModifierLabel, AbilityName, StyledAbilityInput } from './styledComponents';
 import { Abilities, AbilityInputProps, AbilityItemType, AbilityUIProps } from './types';
-import { calculateAbilityModifier, formatWithPlusSign, removeLeadingZeros } from '../../features/utils';
+import { calculateAbilityModifier, formatWithPlusSign, removeLeadingZeros } from '../../features';
 import { getAbilityAtom } from './atoms';
 import { abilityInputContainer, abilityModifierBox, labelContainer } from './styles';
 

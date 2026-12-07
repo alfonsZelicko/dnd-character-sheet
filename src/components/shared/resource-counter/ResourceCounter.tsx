@@ -89,9 +89,9 @@ function ResourceCounterComponent<T extends CountedResource>(props: ResourceCoun
     <Box display={'grid'} component={StyledPaper} variant="outlined" sx={resourceCounterPaperSx}>
       {(props.showHeader === undefined || props.showHeader === 'show') && (
         <ResourceCounterPickerDialog
-          itemsAtom={props.itemsAtom}
+          itemsAtom={itemsAtom}
           options={props.options}
-          getKey={props.getKey}
+          getKey={getKey}
           title={props.title}
           createItem={props.createItem}
         />

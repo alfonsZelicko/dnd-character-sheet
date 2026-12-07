@@ -1,15 +1,18 @@
 import React from 'react';
-import { Grid2 as Grid } from '@mui/material';
-import { StyledPaper } from '../shared';
+import { Grid2 as Grid, Paper } from '@mui/material';
 import { InventoryItem } from './InventoryItem';
 import { InventoryHeader } from './InventoryHeader';
 import { InventoryHeaderProps, InventoryListProps } from './types';
 
-export const InventoryList = ({ nameDescription, inventoryItems }: InventoryHeaderProps & InventoryListProps) => {
+export const InventoryList = ({
+  nameDescription,
+  inventoryItems,
+  maxItems = 20,
+}: InventoryHeaderProps & InventoryListProps) => {
   return (
-    <Grid container size={12} component={StyledPaper} direction={'column'}>
+    <Grid container size={12} component={Paper} direction={'column'} sx={{ p: 1 }}>
       <InventoryHeader nameDescription={nameDescription} />
-      {inventoryItems.map((item, index) => (
+      {inventoryItems.slice(0, maxItems).map((item, index) => (
         <InventoryItem item={item} key={index} />
       ))}
     </Grid>

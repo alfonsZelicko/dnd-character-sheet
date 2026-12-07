@@ -1,8 +1,7 @@
-import { Grid2 as Grid } from '@mui/material';
+import { Grid2 as Grid, Paper } from '@mui/material';
 import { useAtom, useAtomValue } from 'jotai';
 import React from 'react';
 import { mergedPaperListSx } from '../../utils';
-import { StyledPaper } from '../shared';
 import { WeaponItem } from './WeaponItem';
 import { AttackAtoms, AttackAtomsAtom } from './atoms';
 import { AttackType } from './types';
@@ -26,7 +25,7 @@ export const WeaponInventory = () => {
     setWeapons((current) => current.filter((_, itemIndex) => itemIndex !== index));
 
   return (
-    <Grid container size={12} component={StyledPaper} direction="column">
+    <Grid container size={12} component={Paper} direction="column" sx={{ p: 1 }}>
       <EditableListHeader addItem={addWeapon} label={'Weapons'} addItemLabel={'Add Weapon'} />
       <Grid container size={12} spacing={0} sx={mergedPaperListSx()}>
         {weaponAtoms.map((attackAtom, index) => (

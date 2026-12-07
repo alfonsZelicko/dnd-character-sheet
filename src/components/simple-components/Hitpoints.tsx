@@ -19,6 +19,7 @@ export const TemporaryHitPoints = () => {
   );
 };
 
+// TODO: i have already prepared "incDecButtonType" slider - but I am not properly giving the props - repair it! :-)
 export const CurrentHitPoints = () => {
   const [currentHitPoints, setCurrentHitPoints] = useAtom(currentHitPointsAtom);
   const maxHitPoints = useAtomValue(maxHitPointsAtom);

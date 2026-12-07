@@ -1,4 +1,4 @@
-import { atomWithStorage } from '../../features/indexedDbStorage';
+import { atomWithStorage } from '../../features';
 
 export const CharacterPictureAtom = atomWithStorage<string | null>('character-picture', null);
 

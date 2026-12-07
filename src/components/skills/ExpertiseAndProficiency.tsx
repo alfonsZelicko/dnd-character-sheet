@@ -2,10 +2,10 @@ import { skillAtom } from './atoms';
 import { useAtom } from 'jotai';
 import React, { ChangeEvent, memo, useCallback } from 'react';
 import { Checkbox, Tooltip } from '@mui/material';
-import BookOutlinedIcon from '@mui/icons-material/BookOutlined';
-import BookIcon from '@mui/icons-material/Book';
+import BookOutlinedTwoToneIcon from '@mui/icons-material/BookOutlined';
+import BookTwoToneIcon from '@mui/icons-material/BookTwoTone';
 import SchoolOutlinedIcon from '@mui/icons-material/SchoolOutlined';
-import SchoolIcon from '@mui/icons-material/School';
+import SchoolTwoToneIcon from '@mui/icons-material/SchoolTwoTone';
 import { ProfAndExpType, SkillsType } from './types';
 
 export const ExpertiseAndProficiency = memo(({ skillName }: { skillName: SkillsType }) => {
@@ -44,8 +44,8 @@ export const ExpertiseAndProficiency = memo(({ skillName }: { skillName: SkillsT
         <Checkbox
           size={'small'}
           name={'proficiency'}
-          icon={<BookOutlinedIcon />}
-          checkedIcon={<BookIcon />}
+          icon={<BookOutlinedTwoToneIcon />}
+          checkedIcon={<BookTwoToneIcon />}
           onChange={handleChangeExpOrProf}
           checked={proficiencyAndExpertise >= 1}
         />
@@ -55,7 +55,7 @@ export const ExpertiseAndProficiency = memo(({ skillName }: { skillName: SkillsT
           size={'small'}
           name={'expertise'}
           icon={<SchoolOutlinedIcon />}
-          checkedIcon={<SchoolIcon />}
+          checkedIcon={<SchoolTwoToneIcon />}
           onChange={handleChangeExpOrProf}
           checked={proficiencyAndExpertise === 2}
         />

@@ -15,7 +15,7 @@ const CreatureList = React.memo(() => {
   );
 
   return (
-    <Grid container size={12} spacing={0.5}>
+    <Grid container size={12} spacing={2}>
       {creatureAtoms.map((creatureAtom, index) => (
         <Creature key={index} creatureAtom={creatureAtom} index={index} onRemove={removeCreature} />
       ))}

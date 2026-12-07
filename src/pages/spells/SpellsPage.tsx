@@ -1,4 +1,4 @@
-import { Box, Grid2 as Grid } from '@mui/material';
+import { Box, Grid2 as Grid, Paper } from '@mui/material';
 import React from 'react';
 import {
   knownSpellsAtom,
@@ -10,7 +10,8 @@ import {
 } from '../../components/spell';
 import { atom, useAtomValue } from 'jotai';
 import { selectAtom } from 'jotai/utils';
-import { RestControls, SpellAttack, SpellSave, StyledPaper } from '../../components';
+import { RestControls, SpellAttack, SpellSave } from '../../components';
+import { MainContentColor } from '../../utils';
 
 const spellLevelsAtom = selectAtom(
   atom((get) => {
@@ -33,7 +34,7 @@ export const SpellsPage = () => {
       alignItems="flex-start"
       flexDirection="row"
       sx={{ height: { xs: 'auto', md: 'calc(100dvh - 81px)' }, minHeight: 0, alignContent: 'flex-start' }}
-      spacing={1}
+      spacing={2}
     >
       <Grid
         size={{ xs: 12, md: 3 }}
@@ -59,7 +60,7 @@ export const SpellsPage = () => {
             </Grid>
             {/*<HitDices />*/}
             <RestControls
-              ButtonProps={{ variant: 'outlined' }}
+              ButtonProps={{ variant: 'outlined', sx: { backgroundColor: MainContentColor } }}
               direction={{ xs: 'row', md: 'column' }}
               size={{ xs: 12, md: 2 }}
             />
@@ -69,12 +70,13 @@ export const SpellsPage = () => {
         <Box
           display="flex"
           flexDirection="column"
-          component={StyledPaper}
+          component={Paper}
           sx={{
             flex: { xs: 'initial', md: 1 },
             maxHeight: { xs: 'none', md: '100%' },
             minHeight: 0,
             overflowY: 'auto',
+            p: 1,
           }}
         >
           <SpellDetail />

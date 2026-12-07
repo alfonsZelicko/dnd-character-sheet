@@ -1,8 +1,8 @@
-import { Box, SxProps, Theme } from '@mui/material';
+import { Box, Paper, SxProps, Theme } from '@mui/material';
 import { useAtomValue, useSetAtom } from 'jotai';
 import { selectAtom } from 'jotai/utils';
 import React, { memo, useMemo } from 'react';
-import { NumberLabelInput, StyledPaper } from '../../shared';
+import { NumberLabelInput } from '../../shared';
 import { knownSpellsAtom, SpellSlotResource, SpellSlots, spellSlotsAtom } from '../atoms';
 import { SpellListItem } from './SpellListItem';
 import { getSpellLevelLabel } from '../utils';
@@ -90,9 +90,9 @@ export const SpellList = memo(function ({ level }: SpellListProps) {
 
   return (
     <Box
-      component={StyledPaper}
+      component={Paper}
       sx={{
-        p: 1.5,
+        p: 1,
         width: '100%',
         minWidth: 0,
         display: 'inline-block',

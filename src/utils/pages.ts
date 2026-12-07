@@ -15,6 +15,10 @@ export const AppPages = {
     id: 'creatures',
     label: 'Creatures',
   },
+  Character: {
+    id: 'character',
+    label: 'Character',
+  },
   Options: {
     id: 'options',
     label: 'Options',

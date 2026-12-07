@@ -33,7 +33,7 @@ import { SpellSlotCounter } from '../../components/spell';
 import { SpellCastingStats } from '../../components/spell/components/SpellCastingStats';
 
 export const CharacterPreview = () => (
-  <Grid container size={{ md: 12 }} spacing={1}>
+  <Grid container size={{ md: 12 }} spacing={1} sx={{ py: 1 }}>
     <Grid container size={{ xs: 12, lg: 7 }} direction={'column'}>
       <Grid container size={12}>
         {/*Name, etc...*/}
@@ -121,7 +121,12 @@ export const CharacterPreview = () => (
             <CharacterPicture atom={CharacterPictureAtom} storeAsBlob />
           </Grid>
           <Grid size={12} sx={{ mt: 'auto' }}>
-            <SmallNotes rows={5} variant={'outlined'} placeholder={'Character description'} />
+            <SmallNotes
+              rows={5}
+              variant={'outlined'}
+              placeholder={'Character description'}
+              NoteWrapperProps={{ component: StyledPaper }}
+            />
           </Grid>
         </Grid>
       </Grid>

@@ -1,12 +1,11 @@
+import type { SetStateAction } from 'react';
 import React, { useEffect, useMemo } from 'react';
-import { Box } from '@mui/material';
+import { Box, Paper } from '@mui/material';
 import { atom as createAtom, useAtom } from 'jotai';
 import type { PrimitiveAtom } from 'jotai/vanilla/atom';
-import type { SetStateAction } from 'react';
 import { EditorContent, useEditor } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import { Placeholder } from '@tiptap/extensions';
-import { StyledPaper } from '../shared';
 import { NoteProps } from './types';
 import { mergeSx } from '../../utils';
 import { getNotesSx } from './styles';
@@ -38,6 +37,7 @@ export function Notes({
   variant: _variant,
   id,
   'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
 }: NoteProps) {
   const textAtom = useMemo(() => {
     if (arrayIndex === undefined) return atom as PrimitiveAtom<string>;
@@ -78,7 +78,9 @@ export function Notes({
     editorProps: {
       attributes: {
         ...(id ? { id } : {}),
-        'aria-label': typeof ariaLabel === 'string' ? ariaLabel : String(placeholder),
+        ...(typeof ariaLabelledBy === 'string'
+          ? { 'aria-labelledby': ariaLabelledBy }
+          : { 'aria-label': typeof ariaLabel === 'string' ? ariaLabel : String(placeholder) }),
         class: 'notes-editor-content',
         spellcheck: 'false',
       },
@@ -104,7 +106,7 @@ export function Notes({
 
   return (
     <Box
-      component={StyledPaper}
+      component={Paper}
       {...WrapperProps}
       sx={mergeSx(getNotesSx(rowCount, fullWidth), { display: 'flex', flex: 1, height: '100%' }, WrapperProps?.sx)}
     >

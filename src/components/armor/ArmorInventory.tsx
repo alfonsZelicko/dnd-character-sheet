@@ -1,7 +1,6 @@
 import { useAtom, useAtomValue } from 'jotai';
 import { ArmorAtoms, ArmorAtomsAtom } from './atoms';
-import { Grid2 as Grid } from '@mui/material';
-import { StyledPaper } from '../shared';
+import { Grid2 as Grid, Paper } from '@mui/material';
 import React from 'react';
 import { ArmorItem } from './ArmorItem';
 import { ArmorType } from './types';
@@ -23,7 +22,7 @@ export const ArmorInventory = () => {
   const removeArmor = (index: number) => setArmorItems((items) => items.filter((_, i) => i !== index));
 
   return (
-    <Grid container size={12} component={StyledPaper} direction="column">
+    <Grid container size={12} component={Paper} direction="column" sx={{ p: 1 }}>
       <EditableListHeader addItem={addArmor} label={'Armors'} addItemLabel={'Add Armor'} />
       <Grid container size={12} spacing={1} direction="row">
         {armorAtoms.map((armorAtom, index) => (

@@ -226,15 +226,39 @@ export function atomWithStorage<Value>(
   key: string,
   initialValue: Value,
   storage?: SyncStorage<Value>,
-  { getOnInit = initialized, ...restOptions }: { getOnInit?: boolean } = {}
+  { getOnInit = true, ...restOptions }: { getOnInit?: boolean } = {}
 ) {
   const selectedStorage =
-    storage ?? ((typeof initialValue === 'string' ? stringStorage : jsonStorage) as SyncStorage<Value>);
+    storage ??
+    ((initialValue === null
+      ? rawIndexedDbStorage
+      : typeof initialValue === 'string'
+        ? stringStorage
+        : jsonStorage) as SyncStorage<Value>);
+
   return jotaiAtomWithStorage(key, initialValue, selectedStorage, {
     ...restOptions,
     getOnInit,
   });
 }
+
+export const rawIndexedDbStorage: SyncStorage<unknown> = {
+  getItem(key, initialValue) {
+    assertInitialized();
+    const value = cache.get(key);
+    return value !== undefined ? value : initialValue;
+  },
+  setItem(key, value) {
+    if (value === null || value === undefined) {
+      recordMutation(key, UNSET);
+    } else {
+      recordMutation(key, value);
+    }
+  },
+  removeItem(key) {
+    recordMutation(key, UNSET);
+  },
+};
 
 export const blobToDataUrl = (blob: Blob): Promise<string> =>
   new Promise((resolve, reject) => {

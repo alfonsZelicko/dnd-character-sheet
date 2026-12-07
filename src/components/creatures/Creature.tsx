@@ -1,4 +1,4 @@
-import { Grid2 as Grid, useMediaQuery } from '@mui/material';
+import { Grid2 as Grid, Paper, useMediaQuery } from '@mui/material';
 import { atom, useAtomValue, useSetAtom } from 'jotai';
 import { selectAtom } from 'jotai/utils';
 import { PrimitiveAtom } from 'jotai/vanilla/atom';
@@ -123,7 +123,7 @@ const CreatureTraits = memo(function CreatureTraits({ creatureAtom }: { creature
     <Notes
       atom={traitsAtom as PrimitiveAtom<string>}
       placeholder="Traits & features"
-      WrapperProps={{ sx: { flex: 1, height: '100%' } }}
+      WrapperProps={{ sx: { flex: 1, height: '100%' }, component: StyledPaper }}
     />
   );
 });
@@ -157,7 +157,7 @@ const CreaturePortrait = ({ creatureAtom }: { creatureAtom: PrimitiveAtom<Creatu
 
 export const Creature = memo(function Creature({ creatureAtom, index, onRemove }: CreatureItemProps) {
   return (
-    <Grid container size={{ xs: 12, md: 6 }} spacing={1} component={StyledPaper} className="creature">
+    <Grid container size={{ xs: 12, md: 6 }} spacing={1} component={Paper} className="creature" sx={{ p: 1 }}>
       <Grid size={12}>
         <CreatureHeaderFields creatureAtom={creatureAtom} onRemove={onRemove ? () => onRemove(index) : undefined} />
       </Grid>

@@ -1,4 +1,4 @@
-import { Box, Checkbox, FormControlLabel, Grid2 as Grid, Tooltip } from '@mui/material';
+import { Box, Checkbox, FormControlLabel, Grid2 as Grid, Paper, Tooltip } from '@mui/material';
 import { atom, useAtomValue, useSetAtom } from 'jotai';
 import { selectAtom } from 'jotai/utils';
 import React, { memo, useCallback, useMemo } from 'react';
@@ -137,7 +137,7 @@ export const MagicItems = () => {
   const addItem = useCallback(() => setMagicItems((curr) => [...curr, emptyMagicItem()]), [setMagicItems]);
 
   return (
-    <Grid container size={12} component={StyledPaper} direction="column" sx={{ height: '100%' }}>
+    <Grid container size={12} component={Paper} direction="column" sx={{ height: '100%', p: 1 }}>
       <EditableListHeader addItem={addItem} label={'Magic Items'} />
       <Grid container size={12} direction="column" spacing={1} sx={{ justifyContent: 'space-between', flex: 1 }}>
         {magicItemAtoms.map((magicItemAtom, index) => (

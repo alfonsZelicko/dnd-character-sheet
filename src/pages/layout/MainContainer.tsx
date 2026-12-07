@@ -10,6 +10,7 @@ import { AppPages, mergeSx, scrollBackgroundSx, usePageNavigation } from '../../
 import { Box } from '@mui/material';
 import { Options } from '../options';
 import { SpellsPage } from '../spells';
+import { CharacterPage } from '../character';
 
 /* merging tabPanelProps with some default SX, ...*/
 const commonTabPanelProps = (props?: Omit<TabPanelProps, 'value'>): Omit<TabPanelProps, 'value'> => ({
@@ -35,6 +36,9 @@ export const MainContainer = () => {
         <PageContainer>
           <TabPanel value={AppPages.CharacterPreview.id} {...commonTabPanelProps()}>
             <CharacterPreview />
+          </TabPanel>
+          <TabPanel value={AppPages.Character.id} {...commonTabPanelProps({ sx: { width: '100%' } })}>
+            <CharacterPage />
           </TabPanel>
           <TabPanel value={AppPages.Inventory.id} {...commonTabPanelProps({ sx: { width: '100%' } })}>
             <Inventory />
