@@ -1,5 +1,5 @@
 import { SxProps, Tab, Theme } from '@mui/material';
-import { APP_PAGE_TABS, AppPages, MainColor, mergeSx, usePageNavigation } from '../../utils';
+import { APP_PAGE_TABS, AppPages, MainColor, MainContentColor, mergeSx, usePageNavigation } from '../../utils';
 import React from 'react';
 import { TabList } from '@mui/lab';
 import SettingsIcon from '@mui/icons-material/Settings';
@@ -36,6 +36,7 @@ export const MainMenu = () => {
         borderBottom: '1px solid ' + MainColor,
         position: 'sticky',
         top: 0,
+        backgroundColor: MainContentColor,
         zIndex: (theme) => theme.zIndex.appBar,
         '& .MuiTab-root': {
           flexGrow: 1,

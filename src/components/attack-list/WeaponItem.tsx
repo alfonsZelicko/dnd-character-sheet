@@ -54,8 +54,8 @@ const WeaponRemoveButton = memo(function WeaponRemoveButton({ atom, onRemove }: 
 export const WeaponItem = ({ attackAtom, onRemove }: AttackItemProps) => {
   return (
     <Grid container size={12} spacing={1} component={StyledPaper} className={'paperItem'}>
-      <Grid container size={12} sx={{ alignItems: 'center', flexWrap: 'nowrap' }}>
-        <Grid size={'grow'} sx={{ marginTop: '-5px' }}>
+      <Grid container size={12} sx={{ alignItems: 'center', flexWrap: { xs: 'wrap', md: 'nowrap' } }}>
+        <Grid size={{ xs: 12, md: 'grow' }} sx={{ marginTop: '-5px' }}>
           <WeaponFieldInput atom={attackAtom} field="attackName" placeholder="Weapon Name" sx={{ ...attackNameSx }} />
         </Grid>
         <Grid sx={{ width: '30px', marginTop: '-5px' }}>
@@ -67,7 +67,7 @@ export const WeaponItem = ({ attackAtom, onRemove }: AttackItemProps) => {
         <Grid sx={{ width: '70px', marginTop: '-5px' }}>
           <WeaponFieldInput atom={attackAtom} field="damage" placeholder="DMG" />
         </Grid>
-        <Grid size={2.5} sx={{ marginTop: '-5px' }}>
+        <Grid size={{ xs: 4, md: 2.5 }} sx={{ marginTop: '-5px' }}>
           <WeaponFieldInput atom={attackAtom} field="damageType" placeholder="dmg type" />
         </Grid>
         {onRemove && (
