@@ -21,10 +21,7 @@ export const RestControls = memo(
       size={size}
       justifyContent="space-between"
       spacing={1}
-      sx={mergeSx(
-        { height: { md: '100%' }, alignContent: { md: 'space-between' }, flexDirection: direction },
-        wrapperSx
-      )}
+      sx={mergeSx({ alignContent: { md: 'space-between' }, flexDirection: direction }, wrapperSx)}
     >
       {REST_TYPES.map((restType) => (
         <Tooltip key={restType} title={`Reset ${restType}`}>
