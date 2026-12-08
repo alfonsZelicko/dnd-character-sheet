@@ -1,97 +1,154 @@
 # DnD Character Sheet
 
-## Live Demo
+A digital character sheet for Dungeons & Dragons, built with React, TypeScript, Jotai and Material UI.
 
-[Open the DnD Character Sheet demo](https://alfonsZelicko.github.io/dnd-character-sheet)
+The application runs entirely in the browser. Character data and application preferences are stored locally in IndexedDB; no account or backend is required.
 
-The demo is published automatically from `main` when `.github/workflows/deploy-demo.yml` completes successfully.
+The application is optimized for the Surface Pro 10 tablet and similar screen sizes, but it also works well on phones and desktop computers.
+
+The character sheet implements only a minimal set of D&D rules. If other people start using and enjoying the app, I may consider adding stricter rules enforcement. However, I personally like house rules and prefer keeping the app flexible rather than enforcing every official rule.
+
+**[Live Demo](https://alfonszelicko.github.io/dnd-character-sheet/)**
 
 <div align="center">
   <img src="dev-utils/screen.jpg" alt="Screenshot" width="50%">
 </div>
 
-Behold, traveler, and lend thine ear. This humble work is my personal endeavor, wherein I tinker with curious libraries of the React realm, most notably [Jotai](https://github.com/pmndrs/jotai) and [MUI](https://mui.com/). The creation takes the shape of a character scroll for the great game of DnD. Character data is kept in the browser’s IndexedDB, so the demo can remain light and wholly static. Nothing is sent to a server.
-
-This journal has been carefully attuned for full-screen use upon a tablet, where it feels most at home. Should any soul desire it shaped for a different resolution or device, I would gladly reforge it.
-
 ## Features
 
-- **Character Preview** presents character statistics, abilities, skills, saving throws, and notes. Notes support rich-text formatting such as bold and italics.
-- **Inventory** keeps backpack items, quick-slot items, coins, and a separate list of weapons. Weapons can be added to or removed from the list.
-- **Spells** lets you search the bundled spell list, add known spells, mark them as prepared, track spell slots (including Pact Magic), and view spell attack and save values. Spell slots reset through the app’s short- and long-rest controls.
-- **Options** lets you export character data or a full backup, import JSON files, choose or reset app colors, set display preferences, and choose how many weapons appear on Character Preview (two by default).
-- Character data and app preferences are stored locally in the browser’s IndexedDB. A full backup contains separate `character` and `options` sections; a character-only export omits `options`, and importing one leaves current app preferences in place. Older flat JSON exports and earlier versioned backups remain supported.
-- On first launch, visitors without saved character data can choose to load a sample character from `public/demo-character.json` or start with a blank sheet. Existing character data and app options are never replaced by the sample.
+The application is organized into the following tabs:
 
-### Spell Data
+### Character Preview
 
-Spell data is bundled with the app and generated from the 5eTools dataset by `dev-utils/sync-spells.ts`. The normal sync and production build include the minimal fields needed for spell search and selection. To generate the full spell records for local development, run `pnpm sync:spells:full`. Generated files live under `src/data/spells/`; do not edit them by hand.
+A compact overview of the character, including core statistics, ability scores, skills, saving throws and notes. It is intended as a quick reference during play.
+
+### Character
+
+Manage the character's identity and core details, ability scores, hit points, proficiencies and other character information. The tab also contains roleplaying details such as personality traits, ideals, bonds and flaws.
+
+### Inventory
+
+Manage backpack items, quick-slot items, coins and weapons. Weapons are maintained in a separate list and can be selected for display in Character Preview.
+
+### Spells
+
+Browse the built-in spell list and add spells to the character. Mark spells as prepared, track spell slots (including Pact Magic), and view spell attack and save DC values. The tab also provides controls for short and long rests.
+
+### Creatures
+
+Keep track of creatures associated with the character. Creature entries include their portraits and combat statistics, such as ability scores, hit points, AC, initiative, proficiency bonus and speed.
+
+### Options
+
+Configure application preferences, customize or reset the application colors, and choose which weapons appear in Character Preview. Character data and application settings can also be exported and imported.
+
+## Data Storage and Privacy
+
+All character data and application preferences are stored locally in the browser using IndexedDB. The application does not send this data to a server.
+
+The export options provide two backup formats:
+
+- **Full backup** — includes character data and application preferences.
+- **Character-only export** — includes character data but excludes application preferences.
+
+Importing a backup does not overwrite the current application preferences. Older flat JSON exports and versioned backups are supported.
+
+On the first launch, you can start with the sample character (`public/demo-character.json`) or create a blank sheet. Existing character data and preferences are not overwritten.
+
+## Spell Data
+
+Spell data is generated from the [5e-Tools](https://github.com/5etools-mirror-3/5etools-src) project.
+
+To synchronize the spell data, run:
+
+```bash
+pnpm sync:spells
+```
+
+For a full synchronization, including complete spell records, run:
+
+```bash
+pnpm sync:spells:full
+```
+
+Generated spell files are stored in `src/data/spells/`. Do not edit these generated files manually.
+
+## Technology Stack
+
+- React
+- TypeScript
+- Vite
+- Jotai
+- Material UI
+- IndexedDB for persistent browser storage
+- Vitest for testing
 
 ## Project Setup
 
-- **Node Version**: 20.19+ or 22.12+
-- **Package Manager**: pnpm 10.23.0
-- **Build Tool**: Vite
+### Requirements
 
-### Getting Started
+- Node.js 20.19+ or 22.12+
+- pnpm 10.23.0
 
-1. Install dependencies:
-   ```bash
-   pnpm install
-   ```
+### Install dependencies
 
-2. Run the development server:
-   ```bash
-   pnpm dev
-   ```
+```bash
+pnpm install
+```
 
-3. Build the app:
-   ```bash
-   pnpm build
-   ```
+### Start the development server
 
-The production build is written to `dist/`. For a Chrome extension, load that folder into Chrome as an unpacked extension.
+```bash
+pnpm dev
+```
 
-### Tests
+### Build the application
 
-Run tests in watch mode while developing, or run them once for a CI-style check:
+```bash
+pnpm build
+```
+
+The production build is generated in `dist/`. The build can also be loaded as an unpacked Chrome extension.
+
+## Tests
+
+Run the test suite in watch mode:
 
 ```bash
 pnpm test
+```
+
+Run the test suite once:
+
+```bash
 pnpm test:run
+```
+
+Run tests related to changed files:
+
+```bash
 pnpm test:changed
 ```
 
-`pnpm test` watches for edits and reruns related tests while the process stays open. `pnpm test:changed` uses Vitest's dependency cache to run tests affected since its previous run; its first run executes the full suite and records dependencies. This mode requires Node.js 22.15 or newer and does not require Git. Keep `pnpm test:run` for a complete run, such as before a release or in CI.
+The changed-files mode uses Vitest's dependency cache. The first run performs a full test run. It requires Node.js 22.15 or newer; Git is not required.
 
-Component tests live next to their components. Broader tests that cover shared app behavior live in `tests/`.
+Component tests are located next to their components. Broader tests are stored in `tests/`.
 
-## Development Rules: Persistent Data and Backups
+## Development Notes
 
-Components persist their state in IndexedDB through Jotai `atomWithStorage` and the adapter in `src/features/indexedDbStorage.ts`. The storage key is the durable identity of each value, so changing a key can otherwise make existing data appear to vanish. The app initializes IndexedDB before loading the components that access character atoms.
+Persistent data is managed through Jotai atoms and the IndexedDB storage adapter in `src/features/indexedDbStorage.ts`.
 
-- Keep character keys for data belonging to a character (for example `name`, `features`, or `backpack-atom`).
-- Prefix new app preference keys with `options_` (for example `options_weapons-on-preview`). Existing preference keys are also recognized: `theme-colors`, `showIncDecButtons`, and `character-picture-mask`.
-- Adding a persisted key, or an optional field on an existing stored object, does not require a schema bump. Absent keys stay unset in IndexedDB and backups. Atoms use their initial value when a key is missing; object fields that are not present are `undefined` and must be treated as the feature default via `storedOrDefault` in `src/features/storedDefaults.ts`.
-- If a persisted key is renamed, removed, or its stored value shape becomes incompatible, update `src/features/characterData.ts`: increment `CHARACTER_DATA_SCHEMA_VERSION` and add a migration from the previous schema version in `migrations`. Migrations run one version at a time for local IndexedDB data and imported backups. Do not edit or delete old migrations; add the next step.
-- If a new option key is introduced, add it to the `options_` namespace so exports keep it in the `options` section. If an existing option key does not use that prefix, add it to `optionKeys` in `characterData.ts`.
-- Keep `appVersion` sourced from `package.json` through Vite's `__APP_VERSION__` define. Bump the package version for a release; compatibility migrations are driven by `CHARACTER_DATA_SCHEMA_VERSION`, not by the app version.
-- Preserve import compatibility when changing the backup shape. `parseCharacterBackup` must continue to recognize old flat JSON exports and schema v1 backups, and tests should cover each supported format plus the current character-only and full-backup formats. The `Storage` interface used by backup helpers is an adapter over IndexedDB in the app; references to local storage formats describe legacy export compatibility.
+Character data and application preferences use separate key namespaces. Character data migrations and the schema version are maintained in `src/features/characterData.ts`; default values are handled by `src/features/storedDefaults.ts`.
 
-## TODO / Roadmap
+The application version is read from `package.json` through Vite's `__APP_VERSION__` definition.
 
-### Immediate Enhancements
+When changing persistent data structures, keep migrations and import compatibility in mind and update the related tests.
 
-- Implement **custom XML layout configuration** for greater flexibility in character sheet presentation.
-- Expand core features:
-  - Companion list management
-  - Enhanced inventory handling
-  - Detailed character traits and abilities, etc.
+## Roadmap
 
-### Future Development Plans
-
-- Explore **Electron port** to enable a desktop application experience.
-- Develop a **Chrome extension** to synchronize character data across devices.
-- Early experiments with **MCP server integration**: this may include connecting to 5e Tools or other rule servers for automated rule extraction.
-
-If you’re interested in contributing to any of these efforts or testing features, I’d be glad to collaborate and help you get set up.
+- Configurable character sheet layouts using XML.
+- Further improvements to character details and abilities.
+- More advanced inventory and equipment handling.
+- Possible desktop version using Electron.
+- Possible Chrome extension synchronization.
+- MCP server integration.
