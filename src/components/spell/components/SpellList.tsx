@@ -79,7 +79,9 @@ const SpellSlotUsageInput = memo(function SpellSlotUsageInput({ level }: SpellSl
           setSpellSlots((slots) => setSpellLevelUsage(slots, level, Number.isFinite(value) ? value : 0));
         },
       }}
-      StyledLabelProps={{ sx: { fontWeight: 600, fontFamily: 'Special Elite' } }}
+      StyledLabelProps={{
+        sx: { pt: 1.5, fontSize: '1.2rem', fontWeight: 200, fontFamily: 'Special Elite' },
+      }}
     />
   );
 });

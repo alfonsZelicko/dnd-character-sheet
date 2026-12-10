@@ -12,15 +12,15 @@ import Filter7Icon from '@mui/icons-material/Filter7';
 import Filter8Icon from '@mui/icons-material/Filter8';
 import Filter9Icon from '@mui/icons-material/Filter9';
 import Filter9PlusIcon from '@mui/icons-material/Filter9Plus';
-import { schoolIconConfig, SchoolName, Spell, SpellPickerProps } from '../types';
+import { schoolIconConfig, SchoolName, SpellPickerProps, SpellRecord } from '../types';
 import { autocompleteOptionLabelNameSx, buttonSx, spellPickerSx, textFieldSx } from '../styles';
 import { useSpellFilter } from '../hooks/useSpellFilter';
 import { knownSpellsAtom, selectedSpellAtom } from '../atoms';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
 
-const getSpellLabel = (option: Spell) => `${option.name}`;
+const getSpellLabel = (option: SpellRecord) => `${option.name}`;
 
-const isSpellEqual = (option: Spell, value: Spell) => option.name === value.name;
+const isSpellEqual = (option: SpellRecord, value: SpellRecord) => option.name === value.name;
 
 const levelIcons = [
   FilterIcon,
@@ -62,7 +62,7 @@ export const SpellPicker = memo(function SpellPicker({ ...restProps }: SpellPick
 
   return (
     <Box sx={spellPickerSx}>
-      <Autocomplete<Spell, false, false, false>
+      <Autocomplete<SpellRecord, false, false, false>
         options={options}
         filterOptions={passThroughFilterOptions}
         value={selectedSpell}

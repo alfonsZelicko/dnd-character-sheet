@@ -11,7 +11,17 @@ const SOURCE_DIR = path.join(CACHE_DIR, 'data', 'spells');
 const TARGET_DIR = path.join(ROOT, 'src', 'data', 'spells');
 
 /* this is a list of properties I am copying into the minimal output version*/
-const MINIMAL_FIELDS = ['name', 'level', 'classes', 'school', 'entries', 'range', 'components', 'savingThrow'] as const;
+const MINIMAL_FIELDS = [
+  'name',
+  'level',
+  'classes',
+  'school',
+  'entries',
+  'range',
+  'components',
+  'savingThrow',
+  'duration',
+] as const;
 
 type OutputMode = 'minimal' | 'full';
 

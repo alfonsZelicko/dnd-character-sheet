@@ -1,6 +1,6 @@
 import { ComponentLabel, NumberLabelInput, StyledPaper } from '../shared';
 import React from 'react';
-import { CopperCoinsAtom, GoldCoinsAtom, SilverCoinsAtom, ValuablesAtom } from './atoms';
+import { CopperCoinsAtom, GoldCoinsAtom, PlatinumCoinsAtom, SilverCoinsAtom, ValuablesAtom } from './atoms';
 import { useAtom } from 'jotai';
 import { NumberInputProps } from '../shared/number-input/types';
 import { Grid2 as Grid, Paper } from '@mui/material';
@@ -36,6 +36,20 @@ export const SilverCoins = () => {
     />
   );
 };
+export const PlatinumCoins = () => {
+  const [platinum, setPlatinum] = useAtom(PlatinumCoinsAtom);
+
+  return (
+    <NumberLabelInput
+      label={'Platinum coins'}
+      NumberInputProps={{
+        sx: { width: '80px' },
+        value: platinum,
+        onChange: (e) => setPlatinum(+e.target.value),
+      }}
+    />
+  );
+};
 
 export const CopperCoins = () => {
   const [copper, setCopper] = useAtom(CopperCoinsAtom);
@@ -65,7 +79,18 @@ export const Coins = () => {
     <Grid container flexDirection={'row'} component={Paper} sx={{ p: 1 }}>
       <Grid container size={12} spacing={1}>
         <Grid
-          size={{ xs: 6, md: 4 }}
+          size={{ xs: 6, md: 3 }}
+          sx={{
+            '@media (orientation: portrait) and (min-width: 900px)': {
+              flexBasis: '100%',
+              maxWidth: '100%',
+            },
+          }}
+        >
+          <PlatinumCoins />
+        </Grid>
+        <Grid
+          size={{ xs: 6, md: 3 }}
           sx={{
             '@media (orientation: portrait) and (min-width: 900px)': {
               flexBasis: '100%',
@@ -76,7 +101,7 @@ export const Coins = () => {
           <GoldCoins />
         </Grid>
         <Grid
-          size={{ xs: 6, md: 4 }}
+          size={{ xs: 6, md: 3 }}
           sx={{
             '@media (orientation: portrait) and (min-width: 900px)': {
               flexBasis: '100%',
@@ -87,7 +112,7 @@ export const Coins = () => {
           <SilverCoins />
         </Grid>
         <Grid
-          size={{ xs: 6, md: 4 }}
+          size={{ xs: 6, md: 3 }}
           sx={{
             '@media (orientation: portrait) and (min-width: 900px)': {
               flexBasis: '100%',

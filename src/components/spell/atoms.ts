@@ -1,9 +1,9 @@
 import { atom } from 'jotai';
 import { atomWithStorage } from '../../features';
 import { SetStateAction } from 'react';
-import { Spell, SpellAtom } from './types';
+import { KnownSpell, SpellRecord } from './types';
 
-const spellFiles = import.meta.glob<{ spell?: Spell[] }>('../../data/spells/spells-*.json', {
+const spellFiles = import.meta.glob<{ spell?: SpellRecord[] }>('../../data/spells/spells-*.json', {
   eager: true,
   import: 'default',
 });
@@ -13,12 +13,12 @@ export const getSpellByName = (name: string, level: number) =>
   spellCatalog.find((spell) => spell.name === name && spell.level === level);
 
 /** Currently displayed spell; intentionally kept in memory only. */
-export const selectedSpellAtom = atom<Spell | null>(null);
+export const selectedSpellAtom = atom<SpellRecord | null>(null);
 
 /** Known spells grouped by spell level (0 through 9). */
 // Read storage synchronously when a new Jotai store is created so the first
 // update after a page refresh starts from the saved spells instead of `[]`.
-export const knownSpellsAtom = atomWithStorage<SpellAtom[][]>('known-spells', [], undefined);
+export const knownSpellsAtom = atomWithStorage<KnownSpell[][]>('known-spells', [], undefined);
 
 export type SpellSlotResource = { max: number; usage: number; pactLevel?: number };
 export type SpellSlots = Array<SpellSlotResource | null>;

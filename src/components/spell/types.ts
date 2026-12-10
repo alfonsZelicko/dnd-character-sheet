@@ -10,7 +10,7 @@ import TransformTwoToneIcon from '@mui/icons-material/TransformTwoTone';
 import React from 'react';
 
 export type SpellPickerProps = Omit<
-  AutocompleteProps<Spell, false, false, false>,
+  AutocompleteProps<SpellRecord, false, false, false>,
   | 'options'
   | 'value'
   | 'inputValue'
@@ -21,7 +21,7 @@ export type SpellPickerProps = Omit<
   | 'renderInput'
 >;
 
-export type Spell = {
+export type SpellRecord = {
   name: string;
   searchName: string;
   level: number;
@@ -41,10 +41,12 @@ export type Spell = {
   [key: string]: unknown;
 };
 
-export type SpellEntry = string | { type?: string; name?: string; entries?: SpellEntry[]; items?: SpellEntry[]; by?: string; [key: string]: unknown };
+export type SpellEntry =
+  | string
+  | { type?: string; name?: string; entries?: SpellEntry[]; items?: SpellEntry[]; by?: string; [key: string]: unknown };
 
 export type SpellFile = {
-  spell?: Spell[];
+  spell?: SpellRecord[];
 };
 
 export const schoolList = {
@@ -74,14 +76,26 @@ export const schoolIconConfig: Record<School, SchoolConfig> = {
   V: { Icon: WhatshotTwoToneIcon, color: '#E87535' },
 };
 
-export type SpellListItemProps = { level: number; spell: SpellAtom };
+export type SpellListItemProps = { level: number; spell: KnownSpell };
 
 export type School = keyof typeof schoolList;
 
-export type SpellAtom = {
+export type KnownSpell = {
   name: string;
   school: School;
   prepared: boolean;
+  byClasses: string[];
+};
+
+type SpellClassItem = {
+  name: string;
+  source?: string;
+};
+
+export type SpellClassChipsProps = {
+  level: number;
+  spellName: string;
+  classes: SpellClassItem[];
 };
 
 export const SchoolName: Record<School, string> = Object.fromEntries(

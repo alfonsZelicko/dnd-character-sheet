@@ -1,8 +1,8 @@
-import { Box, Chip, Divider, Typography } from '@mui/material';
-import { useAtomValue } from 'jotai';
-import React from 'react';
-import { selectedSpellAtom } from '../atoms';
-import { schoolIconConfig, SchoolName, SpellEntry } from '../types';
+import { Box, Chip, Divider, Tooltip, Typography } from '@mui/material';
+import { useAtomValue, useSetAtom } from 'jotai';
+import React, { useEffect, useRef } from 'react';
+import { knownSpellsAtom, selectedSpellAtom } from '../atoms';
+import { schoolIconConfig, SchoolName, SpellClassChipsProps, SpellEntry } from '../types';
 import { ComponentLabel } from '../../shared';
 
 const IGNORED_KEYS = new Set([
@@ -141,8 +141,66 @@ const DetailProperty = ({ label, value }: { label: string; value: string }) => (
   </Box>
 );
 
+const SpellClassChips = ({ level, spellName, classes }: SpellClassChipsProps) => {
+  const knownSpells = useAtomValue(knownSpellsAtom);
+  const setKnownSpells = useSetAtom(knownSpellsAtom);
+
+  const knownSpell = (knownSpells[level] ?? []).find(({ name }) => name === spellName);
+
+  const handleClassPick = (className: string) => {
+    if (!knownSpell) return;
+
+    setKnownSpells((currentSpells) => {
+      const nextSpells = [...currentSpells];
+
+      nextSpells[level] = (currentSpells[level] ?? []).map((currentSpell) => {
+        if (currentSpell.name !== spellName) return currentSpell;
+
+        const currentClasses = currentSpell.byClasses ?? [];
+
+        const byClasses = currentClasses.includes(className)
+          ? currentClasses.filter((name) => name !== className)
+          : [...currentClasses, className];
+
+        return { ...currentSpell, byClasses };
+      });
+
+      return nextSpells;
+    });
+  };
+
+  return (
+    <Box display="flex" flexWrap="wrap" gap={0.75} sx={{ mt: 1 }}>
+      {classes.map(({ name, source }, index) => {
+        const isAssociated = knownSpell?.byClasses?.includes(name) ?? false;
+
+        return (
+          <Tooltip title={'associate with class'}>
+            <Chip
+              disabled={!knownSpell}
+              key={`${source ?? 'unknown-source'}-${name}-${index}`}
+              size="small"
+              variant={isAssociated ? 'filled' : 'outlined'}
+              label={name}
+              onClick={() => handleClassPick(name)}
+            />
+          </Tooltip>
+        );
+      })}
+    </Box>
+  );
+};
+
 export const SpellDetail = () => {
   const spell = useAtomValue(selectedSpellAtom);
+  const spellDetailsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    spellDetailsRef.current?.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start',
+    });
+  }, [spell]);
 
   if (!spell) {
     return (
@@ -172,7 +230,7 @@ export const SpellDetail = () => {
     .filter((item) => Boolean(item.value));
 
   return (
-    <Box sx={{ p: 2, minWidth: 0 }}>
+    <Box sx={{ p: 2, minWidth: 0, scrollMarginTop: '60px' }} ref={spellDetailsRef}>
       <Box display="flex" alignItems="center" gap={1}>
         {SchoolIcon && <SchoolIcon sx={{ color: schoolConfig.color, fontSize: 28 }} />}
         <Typography variant="h6" component="h2" sx={{ flex: 1, lineHeight: 1.2 }}>
@@ -210,16 +268,7 @@ export const SpellDetail = () => {
       {classes.length > 0 && (
         <>
           <Divider sx={{ my: 1.5 }} />
-          <Box display="flex" flexWrap="wrap" gap={0.75} sx={{ mt: 1 }}>
-            {classes.map(({ name, source }, index) => (
-              <Chip
-                key={`${source ?? 'unknown-source'}-${name}-${index}`}
-                size="small"
-                variant="outlined"
-                label={name}
-              />
-            ))}
-          </Box>
+          <SpellClassChips level={spell.level} spellName={spell.name} classes={classes} />
         </>
       )}
     </Box>

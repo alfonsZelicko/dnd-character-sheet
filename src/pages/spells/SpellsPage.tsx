@@ -10,7 +10,7 @@ import {
 } from '../../components/spell';
 import { atom, useAtomValue } from 'jotai';
 import { selectAtom } from 'jotai/utils';
-import { RestControls, SpellAttack, SpellSave } from '../../components';
+import { RestControls, SpellAttack, SpellSave, TextInput } from '../../components';
 import { MainContentColor } from '../../utils';
 
 const spellLevelsAtom = selectAtom(
@@ -45,7 +45,7 @@ export const SpellsPage = () => {
           height: { xs: 'auto', md: '100%' },
         }}
       >
-        <Box display="flex" flexDirection="column" gap={1} sx={{ pb: 2 }}>
+        <Box display="flex" flexDirection="column" gap={1}>
           <Grid container size={12} spacing={1}>
             <Grid size={6}>
               <SpellAttack />
@@ -65,8 +65,15 @@ export const SpellsPage = () => {
               size={{ xs: 12, md: 2 }}
             />
           </Grid>
-          <SpellPicker fullWidth />
+          <TextInput
+            label={'Spell casting focus'}
+            placeholder={'What is your spell focus?'}
+            sx={{ '& input': { fontWeight: '200', fontSize: '1.2rem' } }}
+          />
         </Box>
+      </Grid>
+      <Grid container size={{ xs: 12, md: 3 }} sx={{ height: { xs: 'auto', md: '100%' } }} direction={'column'}>
+        <SpellPicker fullWidth />
         <Box
           display="flex"
           flexDirection="column"
@@ -74,7 +81,6 @@ export const SpellsPage = () => {
           sx={{
             flex: { xs: 'initial', md: 1 },
             maxHeight: { xs: 'none', md: '100%' },
-            minHeight: 0,
             overflowY: 'auto',
             p: 1,
           }}
@@ -82,7 +88,7 @@ export const SpellsPage = () => {
           <SpellDetail />
         </Box>
       </Grid>
-      <Grid size={{ xs: 12, md: 9 }} sx={{ height: { xs: 'auto', md: '100%' }, minHeight: 0 }}>
+      <Grid size={{ xs: 12, md: 6 }} sx={{ height: { xs: 'auto', md: '100%' }, minHeight: 0 }}>
         <Box
           sx={{
             height: { xs: 'auto', md: '100%' },

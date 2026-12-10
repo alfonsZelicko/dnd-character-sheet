@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useSpellFilter } from '../hooks/useSpellFilter';
-import { Spell } from '../types';
+import { SpellRecord } from '../types';
 import { SpellPicker } from './SpellPicker';
 import React from 'react';
 
@@ -9,7 +9,7 @@ vi.mock('../hooks/useSpellFilter', () => ({
   useSpellFilter: vi.fn(),
 }));
 
-const mockSpells: Spell[] = [
+const mockSpells: SpellRecord[] = [
   {
     name: 'Fireball',
     searchName: 'fireball',

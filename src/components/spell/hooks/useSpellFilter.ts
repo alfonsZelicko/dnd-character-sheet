@@ -1,18 +1,18 @@
 import { SyntheticEvent, useMemo, useState } from 'react';
-import { Spell, SpellFile } from '../types';
+import { SpellFile, SpellRecord } from '../types';
 
 const spellFiles = import.meta.glob<SpellFile>('../../../data/spells/spells-*.json', {
   eager: true,
   import: 'default',
 });
 
-const allSpells: Spell[] = Object.values(spellFiles).flatMap((file) => file.spell ?? []);
+const allSpells: SpellRecord[] = Object.values(spellFiles).flatMap((file) => file.spell ?? []);
 
 const MAX_RESULTS = 150;
 
 export const useSpellFilter = () => {
   const [inputValue, setInputValue] = useState('');
-  const [selectedSpell, setSelectedSpell] = useState<Spell | null>(null);
+  const [selectedSpell, setSelectedSpell] = useState<SpellRecord | null>(null);
 
   const options = useMemo(() => {
     const query = inputValue.trim().toLowerCase();
@@ -26,7 +26,7 @@ export const useSpellFilter = () => {
     setInputValue(value);
   };
 
-  const handleChange = (_: SyntheticEvent, value: Spell | null) => {
+  const handleChange = (_: SyntheticEvent, value: SpellRecord | null) => {
     setSelectedSpell(value);
   };
 
