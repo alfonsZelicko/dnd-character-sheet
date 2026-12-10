@@ -1,14 +1,21 @@
 import { Grid2 as Grid } from '@mui/material';
-import React, { useCallback } from 'react';
 import { useAtomValue, useSetAtom } from 'jotai';
-import { FeatureAtoms, FeatureAtomsAtom } from './atoms';
 import { PrimitiveAtom } from 'jotai/vanilla/atom';
-import { FeatureItemType, RestType } from './types';
-import { FeatureHeader, FeatureItem } from './components';
-import { ComponentLabel, StyledPaper } from '../shared';
+import React, { useCallback } from 'react';
 import { RestControls, RestEvent, RestMode, restTypeForEvent, useRestSubscription } from '../rest-controls';
+import { ResourceCounterDisplay, StyledPaper } from '../shared';
+import { EditableListHeader } from '../shared/editable-list-header';
+import { FeatureAtoms, FeatureAtomsAtom } from './atoms';
+import { FeatureHeader, FeatureItem } from './components';
+import { FeatureItemType, RestType } from './types';
 
-export const FeatureList = ({ restMode = 'global-controls' }: { restMode?: RestMode }) => {
+export const FeatureList = ({
+  restMode = 'global-controls',
+  display = 'counter',
+}: {
+  restMode?: RestMode;
+  display: ResourceCounterDisplay;
+}) => {
   const features = useAtomValue(FeatureAtomsAtom);
   const setFeatures = useSetAtom(FeatureAtoms);
   const resetFeatures = useCallback(
@@ -29,10 +36,11 @@ export const FeatureList = ({ restMode = 'global-controls' }: { restMode?: RestM
 
   return (
     <Grid container size={12} component={StyledPaper}>
-      <FeatureHeader />
-      {features.map((featureAtom: PrimitiveAtom<FeatureItemType>, index) => (
-        <FeatureItem featureAtom={featureAtom} key={index} />
-      ))}
+      <EditableListHeader label={'Features'} />
+      {display === 'counter' && <FeatureHeader />}
+      {features.map((featureAtom: PrimitiveAtom<FeatureItemType>, index) =>
+        display === 'counter' ? <FeatureItem featureAtom={featureAtom} key={index} /> : <></>
+      )}
       {(restMode === 'local-controls' || restMode === 'global-controls') && (
         <RestControls
           wrapperSx={{ pt: 2 }}
@@ -41,7 +49,6 @@ export const FeatureList = ({ restMode = 'global-controls' }: { restMode?: RestM
           ButtonProps={{ variant: 'outlined' }}
         />
       )}
-      <ComponentLabel>Features</ComponentLabel>
     </Grid>
   );
 };

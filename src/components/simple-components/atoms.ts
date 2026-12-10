@@ -1,6 +1,6 @@
 import { atom } from 'jotai';
 import { splitAtom } from 'jotai/utils';
-import { atomWithStorage } from '../../features/indexedDbStorage';
+import { atomWithStorage } from '../../features';
 import { SetStateAction } from 'react';
 
 export const armorAtom = atomWithStorage('armor', 0);
@@ -41,3 +41,4 @@ export const noteAtomsAtom = splitAtom(noteAtoms);
 
 export const spellAttackAtom = atomWithStorage('spell-attack', 0, undefined);
 export const spellSaveAtom = atomWithStorage('spell-save', 0, undefined);
+export const spellFocusAtom = atomWithStorage('spell-focus', '', undefined);

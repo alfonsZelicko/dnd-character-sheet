@@ -1,11 +1,11 @@
-import { PrimitiveAtom } from 'jotai/vanilla/atom';
-import { FeatureItemType, RestType } from '../types';
-import { useAtomValue } from 'jotai';
-import { StandardNumberInput, StyledStandardTextField } from '../../shared';
-import React, { useCallback } from 'react';
 import { MenuItem, Select } from '@mui/material';
+import { useAtomValue } from 'jotai';
+import { PrimitiveAtom } from 'jotai/vanilla/atom';
+import React, { useCallback } from 'react';
+import { removeLeadingZeros } from '../../../features';
+import { StandardNumberInput, StyledStandardTextField } from '../../shared';
+import { FeatureItemType, RestType } from '../types';
 import { featureCommonProps, useFeatureChange } from './utils';
-import { removeLeadingZeros } from '../../../features/utils';
 
 export const FeatureName = ({ featureAtom }: { featureAtom: PrimitiveAtom<FeatureItemType> }) => {
   const featureName = useAtomValue(featureAtom).featureName;

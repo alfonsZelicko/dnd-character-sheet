@@ -10,8 +10,9 @@ import {
 } from '../../components/spell';
 import { atom, useAtomValue } from 'jotai';
 import { selectAtom } from 'jotai/utils';
-import { RestControls, SpellAttack, SpellSave, TextInput } from '../../components';
+import { FeatureList, RestControls, SpellAttack, SpellSave } from '../../components';
 import { MainContentColor } from '../../utils';
+import { SpellFocus } from '../../components/simple-components/SpellFocus';
 
 const spellLevelsAtom = selectAtom(
   atom((get) => {
@@ -65,11 +66,8 @@ export const SpellsPage = () => {
               size={{ xs: 12, md: 2 }}
             />
           </Grid>
-          <TextInput
-            label={'Spell casting focus'}
-            placeholder={'What is your spell focus?'}
-            sx={{ '& input': { fontWeight: '200', fontSize: '1.2rem' } }}
-          />
+          <SpellFocus />
+          <FeatureList />
         </Box>
       </Grid>
       <Grid container size={{ xs: 12, md: 3 }} sx={{ height: { xs: 'auto', md: '100%' } }} direction={'column'}>

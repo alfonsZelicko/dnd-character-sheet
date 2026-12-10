@@ -3,10 +3,11 @@ import { useAtomValue, useSetAtom } from 'jotai';
 import { selectAtom } from 'jotai/utils';
 import { PrimitiveAtom } from 'jotai/vanilla/atom';
 import React, { memo, useEffect, useMemo } from 'react';
+import { removeLeadingZeros } from '../../../features';
 import { StandardNumberInput, StyledStandardTextField } from '../number-input';
-import { removeLeadingZeros } from '../../../features/utils';
-import { CountedResource, ResourceCounterRowProps } from './types';
 import { resourceCounterInputSx, resourceCounterLabelSx, resourceCounterRowSx } from './styles';
+import { CountedResource, ResourceCounterRowProps } from './types';
+
 export { resourceCounterGridTemplateColumns, resourceCounterInputSx, resourceCounterLabelSx } from './styles';
 
 type ResourceFieldProps<T extends CountedResource> = { itemAtom: PrimitiveAtom<T> };
@@ -81,7 +82,14 @@ function ResourceCounterRowComponent<T extends CountedResource>({ itemAtom, labe
   return (
     <Box sx={resourceCounterRowSx}>
       <ResourceMaxInput itemAtom={itemAtom} />
-      <StyledStandardTextField fullWidth disabled variant="standard" type="text" value={label} sx={resourceCounterLabelSx} />
+      <StyledStandardTextField
+        fullWidth
+        disabled
+        variant="standard"
+        type="text"
+        value={label}
+        sx={resourceCounterLabelSx}
+      />
       <ResourceUsageInput itemAtom={itemAtom} />
     </Box>
   );
