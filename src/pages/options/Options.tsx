@@ -17,7 +17,16 @@ import {
   Typography,
 } from '@mui/material';
 import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
-import { exportLocalStorageToJSON, importJSONFileToLocalStorage } from '../../features/utils';
+import {
+  APP_VERSION,
+  exportLocalStorageToJSON,
+  flushIndexedDbWrites,
+  importJSONFileToLocalStorage,
+  indexedDbCharacterStorage,
+  parseCharacterBackup,
+  resetCharacterData,
+  writeCharacterData,
+} from '../../features';
 import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
 import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
@@ -28,11 +37,8 @@ import { showIncDecButtonsAtom } from '../../components/shared/number-input/inc-
 import { ApplyCharaPicMask } from '../../components/character-image/atoms';
 import { DefaultThemeColors, ThemeColors, themeColorsAtom } from '../../utils/colors';
 import { optionsWeaponsOnPreviewAtom } from '../../components/attack-list/atoms';
-import { StandardNumberInput, StyledPaper } from '../../components';
-import { APP_VERSION } from '../../features/version';
-import { parseCharacterBackup, resetCharacterData, writeCharacterData } from '../../features/characterData';
-import { flushIndexedDbWrites, indexedDbCharacterStorage } from '../../features/indexedDbStorage';
-import { AppPages } from '../../utils/pages';
+import { ComponentLabel, StandardNumberInput, StyledPaper } from '../../components';
+import { AppPages } from '../../utils';
 
 const getColorPickerValue = (color: string): string => {
   if (/^#[\da-f]{6}$/i.test(color)) return color;
@@ -71,7 +77,8 @@ const CharacterDataSection = memo(function CharacterDataSection() {
         if (!response.ok) throw new Error('The demo character file is not available yet.');
 
         demoCharacter = parseCharacterBackup(await response.text()).character;
-        if (Object.keys(demoCharacter).length === 0) throw new Error('The demo character file contains no character data.');
+        if (Object.keys(demoCharacter).length === 0)
+          throw new Error('The demo character file contains no character data.');
       }
 
       resetCharacterData(indexedDbCharacterStorage as Storage);
@@ -90,9 +97,9 @@ const CharacterDataSection = memo(function CharacterDataSection() {
     <>
       <Grid container size={12} component={StyledPaper} direction="column">
         <Stack spacing={1.5}>
-          <Typography variant="h6" component="h2">
+          <ComponentLabel textAlign="left" variant="h6" component="h2">
             Character data
-          </Typography>
+          </ComponentLabel>
           <Typography variant="body2" color="text.secondary">
             Export your character or a full backup. Importing a character-only file keeps your current app settings.
           </Typography>
@@ -186,7 +193,9 @@ const CharacterDataSection = memo(function CharacterDataSection() {
         <DialogActions>
           <FormControlLabel
             sx={{ mr: 'auto', ml: 1 }}
-            control={<Checkbox checked={loadDemoOnReset} onChange={(event) => setLoadDemoOnReset(event.target.checked)} />}
+            control={
+              <Checkbox checked={loadDemoOnReset} onChange={(event) => setLoadDemoOnReset(event.target.checked)} />
+            }
             label="Load demo character after reset"
           />
           <Button onClick={() => setConfirmResetOpen(false)}>Cancel</Button>
@@ -228,9 +237,9 @@ const DisplaySettingsSection = memo(function DisplaySettingsSection() {
   return (
     <Grid container size={12} component={StyledPaper} direction="column">
       <Stack spacing={0.5}>
-        <Typography variant="h6" component="h2">
+        <ComponentLabel textAlign="left" variant="h6" component="h2">
           Display settings
-        </Typography>
+        </ComponentLabel>
         <ApplyMaskCheckbox />
         <ShowIncDecCheckbox />
       </Stack>
@@ -260,9 +269,9 @@ const CharacterPreviewSection = memo(function CharacterPreviewSection() {
   return (
     <Grid container size={12} component={StyledPaper} direction="column">
       <Stack spacing={1.5}>
-        <Typography variant="h6" component="h2">
+        <ComponentLabel textAlign="left" variant="h6" component="h2">
           Character Preview
-        </Typography>
+        </ComponentLabel>
         <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={2}>
           <Typography component="label" htmlFor="preview-weapon-count">
             Weapons shown on Character Preview (mostly for landscape view)
@@ -331,9 +340,9 @@ const AppColorsSection = memo(function AppColorsSection() {
     <Grid container size={12} component={StyledPaper} direction="column">
       <Stack spacing={1.5}>
         <Stack direction="row" alignItems="center" justifyContent="space-between" spacing={1}>
-          <Typography variant="h6" component="h2">
+          <ComponentLabel textAlign="left" variant="h6" component="h2">
             App colors
-          </Typography>
+          </ComponentLabel>
           <Button size="small" onClick={() => setColors(DefaultThemeColors)}>
             Reset to defaults
           </Button>
