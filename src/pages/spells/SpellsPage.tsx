@@ -67,7 +67,7 @@ export const SpellsPage = () => {
             />
           </Grid>
           <SpellFocus />
-          <FeatureList />
+          <FeatureList restMode={'global'} />
         </Box>
       </Grid>
       <Grid container size={{ xs: 12, md: 3 }} sx={{ height: { xs: 'auto', md: '100%' } }} direction={'column'}>
