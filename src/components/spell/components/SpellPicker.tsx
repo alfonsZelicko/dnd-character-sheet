@@ -1,6 +1,3 @@
-import { Autocomplete, Box, Button, IconButton, TextField, Tooltip } from '@mui/material';
-import React, { memo } from 'react';
-import { useSetAtom } from 'jotai';
 import FilterIcon from '@mui/icons-material/Filter';
 import Filter1Icon from '@mui/icons-material/Filter1';
 import Filter2Icon from '@mui/icons-material/Filter2';
@@ -12,11 +9,14 @@ import Filter7Icon from '@mui/icons-material/Filter7';
 import Filter8Icon from '@mui/icons-material/Filter8';
 import Filter9Icon from '@mui/icons-material/Filter9';
 import Filter9PlusIcon from '@mui/icons-material/Filter9Plus';
-import { schoolIconConfig, SchoolName, SpellPickerProps, SpellRecord } from '../types';
-import { autocompleteOptionLabelNameSx, buttonSx, spellPickerSx, textFieldSx } from '../styles';
-import { useSpellFilter } from '../hooks/useSpellFilter';
-import { knownSpellsAtom, selectedSpellAtom } from '../atoms';
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+import { Autocomplete, Box, Button, IconButton, TextField, Tooltip } from '@mui/material';
+import { useSetAtom } from 'jotai';
+import React, { memo, SyntheticEvent } from 'react';
+import { knownSpellsAtom, selectedSpellAtom } from '../atoms';
+import { useSpellFilter } from '../hooks/useSpellFilter';
+import { autocompleteOptionLabelNameSx, buttonSx, spellPickerSx, textFieldSx } from '../styles';
+import { schoolIconConfig, SchoolName, SpellPickerProps, SpellRecord } from '../types';
 
 const getSpellLabel = (option: SpellRecord) => `${option.name}`;
 
@@ -54,10 +54,15 @@ export const SpellPicker = memo(function SpellPicker({ ...restProps }: SpellPick
       }
 
       const updatedSpells = [...knownSpells];
-      updatedSpells[level] = [...spellsAtLevel, { name, school, prepared: false }];
+      updatedSpells[level] = [...spellsAtLevel, { name, school, prepared: true, byClasses: [] }];
       return updatedSpells;
     });
     reset();
+  };
+
+  const pickSpell = (_: SyntheticEvent, value: SpellRecord | null) => {
+    setSelectedSpell(value);
+    handleChange(_, value);
   };
 
   return (
@@ -68,7 +73,7 @@ export const SpellPicker = memo(function SpellPicker({ ...restProps }: SpellPick
         value={selectedSpell}
         inputValue={inputValue}
         onInputChange={handleInputChange}
-        onChange={handleChange}
+        onChange={pickSpell}
         getOptionLabel={getSpellLabel}
         isOptionEqualToValue={isSpellEqual}
         renderInput={(params) => (

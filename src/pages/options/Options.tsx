@@ -1,3 +1,7 @@
+import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
+import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
 import {
   Button,
   ButtonGroup,
@@ -12,11 +16,18 @@ import {
   Grid2 as Grid,
   Menu,
   MenuItem,
+  Paper,
   Stack,
   Tooltip,
   Typography,
 } from '@mui/material';
+import { useAtom, useAtomValue, useSetAtom } from 'jotai';
+import { selectAtom } from 'jotai/utils';
 import React, { memo, useCallback, useMemo, useRef, useState } from 'react';
+import { ComponentLabel, StandardNumberInput, StyledPaper } from '../../components';
+import { optionsWeaponsOnPreviewAtom } from '../../components/attack-list/atoms';
+import { ApplyCharaPicMaskAtom, ShowDiceMenuAtom } from '../../components/character-image/atoms';
+import { ShowIncDecButtonsAtom } from '../../components/shared/number-input/inc-dec-buttons/atoms';
 import {
   APP_VERSION,
   exportLocalStorageToJSON,
@@ -27,18 +38,8 @@ import {
   resetCharacterData,
   writeCharacterData,
 } from '../../features';
-import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
-import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
-import ArrowDropDownIcon from '@mui/icons-material/ArrowDropDown';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
-import { useAtom, useAtomValue, useSetAtom } from 'jotai';
-import { selectAtom } from 'jotai/utils';
-import { showIncDecButtonsAtom } from '../../components/shared/number-input/inc-dec-buttons/atoms';
-import { ApplyCharaPicMask } from '../../components/character-image/atoms';
-import { DefaultThemeColors, ThemeColors, themeColorsAtom } from '../../utils/colors';
-import { optionsWeaponsOnPreviewAtom } from '../../components/attack-list/atoms';
-import { ComponentLabel, StandardNumberInput, StyledPaper } from '../../components';
 import { AppPages } from '../../utils';
+import { DefaultThemeColors, ThemeColors, themeColorsAtom } from '../../utils/colors';
 
 const getColorPickerValue = (color: string): string => {
   if (/^#[\da-f]{6}$/i.test(color)) return color;
@@ -212,7 +213,7 @@ const CharacterDataSection = memo(function CharacterDataSection() {
 // Two separate components — each subscribes to exactly one atom.
 
 const ApplyMaskCheckbox = memo(function ApplyMaskCheckbox() {
-  const [applyMask, setApplyMask] = useAtom(ApplyCharaPicMask);
+  const [applyMask, setApplyMask] = useAtom(ApplyCharaPicMaskAtom);
 
   return (
     <FormControlLabel
@@ -223,7 +224,7 @@ const ApplyMaskCheckbox = memo(function ApplyMaskCheckbox() {
 });
 
 const ShowIncDecCheckbox = memo(function ShowIncDecCheckbox() {
-  const [showBtns, setShowBtns] = useAtom(showIncDecButtonsAtom);
+  const [showBtns, setShowBtns] = useAtom(ShowIncDecButtonsAtom);
 
   return (
     <FormControlLabel
@@ -233,16 +234,32 @@ const ShowIncDecCheckbox = memo(function ShowIncDecCheckbox() {
   );
 });
 
+const ShowDiceMenu = memo(function ShowDiceMenu() {
+  const [showDiceMenu, setShowDiceMenu] = useAtom(ShowDiceMenuAtom);
+
+  return (
+    <FormControlLabel
+      control={<Checkbox checked={!!showDiceMenu} onChange={(e) => setShowDiceMenu(e.target.checked)} />}
+      label="Show Dice Menu"
+    />
+  );
+});
+
 const DisplaySettingsSection = memo(function DisplaySettingsSection() {
   return (
-    <Grid container size={12} component={StyledPaper} direction="column">
-      <Stack spacing={0.5}>
-        <ComponentLabel textAlign="left" variant="h6" component="h2">
-          Display settings
-        </ComponentLabel>
-        <ApplyMaskCheckbox />
-        <ShowIncDecCheckbox />
-      </Stack>
+    <Grid container size={12} sx={{ p: 1 }} component={Paper} direction="column">
+      <ComponentLabel textAlign="left" variant="h6" component="h2">
+        Display settings
+      </ComponentLabel>
+      <Grid container size={12} sx={{ px: 1 }}>
+        <Grid size={6}>
+          <ApplyMaskCheckbox />
+          <ShowIncDecCheckbox />
+        </Grid>
+        <Grid size={6}>
+          <ShowDiceMenu />
+        </Grid>
+      </Grid>
     </Grid>
   );
 });

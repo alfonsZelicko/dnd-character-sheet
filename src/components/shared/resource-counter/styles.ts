@@ -29,7 +29,13 @@ export const resourceCounterRowSx = {
   borderColor: 'divider',
 };
 
-export const resourceUsageIconsRowSx = { display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0, py: 0.25 };
+export const resourceUsageIconsRowSx = {
+  display: 'flex',
+  alignItems: 'center',
+  gap: 0.5,
+  minWidth: 0,
+  pb: 0.25,
+};
 
 export const resourceUsageIconsLabelSx = {
   flex: '1 1 auto',
@@ -37,7 +43,7 @@ export const resourceUsageIconsLabelSx = {
   overflow: 'hidden',
   textOverflow: 'ellipsis',
   whiteSpace: 'nowrap',
-  fontSize: '0.75rem',
+  fontSize: '1rem',
 };
 
 export const resourceUsageIconsSx = { display: 'flex', flex: '0 0 auto', alignItems: 'center' };

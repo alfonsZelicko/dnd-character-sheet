@@ -18,6 +18,6 @@ export const getSpellLevelLabel = (level: number, context: SpellLevelLabelContex
       Spells of <strong>{ordinal}</strong> level
     </Fragment>
   ) : (
-    `${ordinal} level spell slot`
+    `${ordinal} lvl spell slot`
   );
 };

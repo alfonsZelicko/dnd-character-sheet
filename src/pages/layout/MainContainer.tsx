@@ -1,16 +1,16 @@
-import React from 'react';
-import { CharacterPreview } from '../preview';
-import { Inventory } from '../inventory';
-import { CreaturesPage } from '../creatures';
-import { PageContainer } from './PageContainer';
-import { MainMenu } from '../../components/main-menu';
-import TabPanel, { TabPanelProps } from '@mui/lab/TabPanel';
 import { TabContext } from '@mui/lab';
-import { AppPages, mergeSx, scrollBackgroundSx, usePageNavigation } from '../../utils';
+import TabPanel, { TabPanelProps } from '@mui/lab/TabPanel';
 import { Box } from '@mui/material';
-import { Options } from '../options';
-import { SpellsPage } from '../spells';
+import React from 'react';
+import { DiceMenu, MainMenu } from '../../components';
+import { AppPages, mergeSx, scrollBackgroundSx, usePageNavigation } from '../../utils';
 import { CharacterPage } from '../character';
+import { CreaturesPage } from '../creatures';
+import { Inventory } from '../inventory';
+import { Options } from '../options';
+import { CharacterPreview } from '../preview';
+import { SpellsPage } from '../spells';
+import { PageContainer } from './PageContainer';
 
 /* merging tabPanelProps with some default SX, ...*/
 const commonTabPanelProps = (props?: Omit<TabPanelProps, 'value'>): Omit<TabPanelProps, 'value'> => ({
@@ -53,6 +53,7 @@ export const MainContainer = () => {
             <Options />
           </TabPanel>
         </PageContainer>
+        <DiceMenu />
       </TabContext>
     </Box>
   );

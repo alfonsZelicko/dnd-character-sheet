@@ -17,3 +17,7 @@ export * from './armor';
 export * from './creatures';
 export * from './magic-items';
 export * from './rest-controls';
+export * from './dices';
+export * from './main-menu';
+export * from './notistack-snack';
+export * from './notes';

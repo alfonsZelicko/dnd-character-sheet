@@ -1,3 +1,3 @@
-import { atomWithStorage } from '../../../../features/indexedDbStorage';
+import { atomWithStorage } from '../../../../features';
 
-export const showIncDecButtonsAtom = atomWithStorage('showIncDecButtons', false);
+export const ShowIncDecButtonsAtom = atomWithStorage('showIncDecButtons', false);

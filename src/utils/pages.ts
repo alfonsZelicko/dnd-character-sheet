@@ -9,7 +9,7 @@ export const AppPages = {
   },
   Spells: {
     id: 'spells',
-    label: 'Spells',
+    label: 'Spells & Features',
   },
   Creatures: {
     id: 'creatures',

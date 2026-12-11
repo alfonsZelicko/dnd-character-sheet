@@ -1,11 +1,11 @@
 import { Box, Paper, SxProps, Theme } from '@mui/material';
-import { useAtomValue, useSetAtom } from 'jotai';
+import { useAtomValue } from 'jotai';
 import { selectAtom } from 'jotai/utils';
 import React, { memo, useMemo } from 'react';
 import { NumberLabelInput } from '../../shared';
-import { knownSpellsAtom, SpellSlotResource, SpellSlots, spellSlotsAtom } from '../atoms';
-import { SpellListItem } from './SpellListItem';
+import { knownSpellsAtom, SpellSlotResource, SpellSlots } from '../atoms';
 import { getSpellLevelLabel } from '../utils';
+import { SpellListItem } from './SpellListItem';
 
 export type SpellListProps = { level: number };
 
@@ -52,7 +52,7 @@ const infinitePlaceholderSx: SxProps<Theme> = {
 };
 
 const SpellSlotUsageInput = memo(function SpellSlotUsageInput({ level }: SpellSlotUsageInputProps) {
-  const slotUsageAtom = useMemo(
+  /*const slotUsageAtom = useMemo(
     () =>
       selectAtom(
         spellSlotsAtom,
@@ -62,22 +62,22 @@ const SpellSlotUsageInput = memo(function SpellSlotUsageInput({ level }: SpellSl
     [level]
   );
   const { max, usage } = useAtomValue(slotUsageAtom);
-  const setSpellSlots = useSetAtom(spellSlotsAtom);
+  const setSpellSlots = useSetAtom(spellSlotsAtom);*/
 
   return (
     <NumberLabelInput
       label={getSpellLevelLabel(level, 'spell-list')}
       NumberInputProps={{
         type: 'number',
-        inputProps: { min: 0, max },
-        value: level === 0 ? '' : Math.min(usage, max),
+        //inputProps: { min: 0, max },
+        value: level === 0 ? '' : level, //Math.min(usage, max),
         placeholder: level === 0 ? '∞' : undefined,
         sx: level === 0 ? infinitePlaceholderSx : undefined,
         disabled: true, // level === 0 || max < 1,
-        onChange: (event) => {
+        /*onChange: (event) => {
           const value = Number(event.target.value);
           setSpellSlots((slots) => setSpellLevelUsage(slots, level, Number.isFinite(value) ? value : 0));
-        },
+        },*/
       }}
       StyledLabelProps={{
         sx: { pt: 1.5, fontSize: '1.2rem', fontWeight: 200, fontFamily: 'Special Elite' },

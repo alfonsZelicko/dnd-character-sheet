@@ -1,4 +1,5 @@
 import { Grid2 as Grid } from '@mui/material';
+import React from 'react';
 import {
   AbilityListView,
   Armor,
@@ -26,11 +27,10 @@ import {
   StyledPaper,
   TemporaryHitPoints,
 } from '../../components';
-import React from 'react';
 import { CharacterPictureAtom } from '../../components/character-image/atoms';
-import { abilityPreviewContainerSx, hpPreviewContainerSx } from './styles';
 import { SpellSlotCounter } from '../../components/spell';
 import { SpellCastingStats } from '../../components/spell/components/SpellCastingStats';
+import { abilityPreviewContainerSx, hpPreviewContainerSx } from './styles';
 
 export const CharacterPreview = () => (
   <Grid container size={{ md: 12 }} spacing={1} sx={{ py: 1 }}>
@@ -137,7 +137,7 @@ export const CharacterPreview = () => (
         <AttackList />
       </Grid>
       <Grid container size={{ xs: 12, md: 7 }}>
-        <FeatureList />
+        <FeatureList display={'usage-icons'} />
       </Grid>
       <Grid container size={{ xs: 12, md: 5 }}>
         <FeatList />

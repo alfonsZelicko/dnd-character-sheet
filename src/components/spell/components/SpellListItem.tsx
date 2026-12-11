@@ -1,10 +1,10 @@
+import CheckBoxOutlinedIcon from '@mui/icons-material/CheckBoxOutlined';
 import { Box, Checkbox, SxProps, Tooltip, Typography } from '@mui/material';
 import { useSetAtom } from 'jotai';
 import React, { memo } from 'react';
+import { RemoveButton } from '../../shared';
 import { getSpellByName, knownSpellsAtom, selectedSpellAtom } from '../atoms';
 import { schoolIconConfig, SchoolName, SpellListItemProps } from '../types';
-import { RemoveButton } from '../../shared';
-import CheckBoxOutlinedIcon from '@mui/icons-material/CheckBoxOutlined';
 
 const spellNameSx = (isPrepared: boolean): SxProps => ({
   flex: 1,
@@ -83,7 +83,7 @@ export const SpellListItem = memo(function SpellListItem({ level, spell }: Spell
       >
         {spell.name}
       </Typography>
-      <Tooltip title={isPrepared ? 'Unprepare' : 'Prepare'}>
+      <Tooltip title={isPrepared ? 'Prepared' : 'Unprepared'}>
         <Checkbox
           size="small"
           checked={isPrepared}

@@ -1,12 +1,12 @@
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import type { SxProps, Theme } from '@mui/material';
 import { Box, IconButton, Typography } from '@mui/material';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
 import { useAtom, useAtomValue, WritableAtom } from 'jotai';
 import React, { useEffect, useRef, useState } from 'react';
 
 import imageMask from '../../assets/character-image-mask.png';
-import { ApplyCharaPicMask } from './atoms';
 import { mergeSx } from '../../utils';
+import { ApplyCharaPicMaskAtom } from './atoms';
 
 const DEFAULT_MAX_SIZE_MB = 1;
 const MAX_DIMENSION = 1200;
@@ -62,7 +62,7 @@ export const ImagePreview = ({
   onError,
 }: ImagePreviewProps) => {
   const [image, setImage] = useAtom(imageAtom);
-  const applyMask = useAtomValue(ApplyCharaPicMask);
+  const applyMask = useAtomValue(ApplyCharaPicMaskAtom);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [imageUrl, setImageUrl] = useState<string | null>(null);

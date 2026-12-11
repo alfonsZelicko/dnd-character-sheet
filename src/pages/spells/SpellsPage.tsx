@@ -1,5 +1,9 @@
 import { Box, Grid2 as Grid, Paper } from '@mui/material';
+import { atom, useAtomValue } from 'jotai';
+import { selectAtom } from 'jotai/utils';
 import React from 'react';
+import { FeatureList, RestControls, SpellAttack, SpellSave } from '../../components';
+import { SpellFocus } from '../../components/simple-components/SpellFocus';
 import {
   knownSpellsAtom,
   SpellDetail,
@@ -8,11 +12,7 @@ import {
   SpellSlotCounter,
   spellSlotsAtom,
 } from '../../components/spell';
-import { atom, useAtomValue } from 'jotai';
-import { selectAtom } from 'jotai/utils';
-import { FeatureList, RestControls, SpellAttack, SpellSave } from '../../components';
 import { MainContentColor } from '../../utils';
-import { SpellFocus } from '../../components/simple-components/SpellFocus';
 
 const spellLevelsAtom = selectAtom(
   atom((get) => {

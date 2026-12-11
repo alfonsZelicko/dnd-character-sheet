@@ -1,10 +1,12 @@
-import { MainContainer } from './pages';
-import React, { useMemo } from 'react';
 import { CssBaseline, GlobalStyles, ThemeProvider } from '@mui/material';
-import { BrowserRouter } from 'react-router-dom';
 import { useAtomValue } from 'jotai';
-import { themeColorsAtom } from './utils/colors';
+import { SnackbarProvider } from 'notistack';
+import React, { useMemo } from 'react';
+import { BrowserRouter } from 'react-router-dom';
+import { CustomSnackbar } from './components';
+import { MainContainer } from './pages';
 import { createAppTheme } from './utils';
+import { themeColorsAtom } from './utils/colors';
 
 export const App = () => {
   const colors = useAtomValue(themeColorsAtom);
@@ -25,14 +27,26 @@ export const App = () => {
           body: {
             userSelect: 'none',
           },
+          html: {
+            scrollbarGutter: 'stable',
+          },
           'input, textarea': {
             userSelect: 'text',
           },
         }}
       />
-      <BrowserRouter>
-        <MainContainer />
-      </BrowserRouter>
+      <SnackbarProvider
+        anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
+        maxSnack={8}
+        style={{ fontSize: '1.3rem', fontWeight: 200 }}
+        Components={{
+          custom: CustomSnackbar,
+        }}
+      >
+        <BrowserRouter>
+          <MainContainer />
+        </BrowserRouter>
+      </SnackbarProvider>
     </ThemeProvider>
   );
 };

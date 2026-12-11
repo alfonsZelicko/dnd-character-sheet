@@ -1,6 +1,6 @@
 import { createTheme } from '@mui/material';
-import { dottedBorder } from './css-styles';
 import { DefaultThemeColors, InputColor, MainColor, MainContentColor } from './colors';
+import { dottedBorder } from './css-styles';
 
 export { InputColor, MainColor, MainContentColor } from './colors';
 
@@ -146,24 +146,27 @@ export const createAppTheme = (mainColor = DefaultThemeColors.main) =>
         styleOverrides: {
           '*': {
             '&::-webkit-scrollbar': {
-              '&-thumb': {
-                background: 'darkgray',
-                borderRadius: '4px',
-              },
-              '&-track': {
-                background: 'inherit',
-              },
               height: '4px',
               width: '4px',
+            },
+            '&::-webkit-scrollbar-thumb': {
+              background: 'rgba(128, 128, 128, 0.5)',
+              borderRadius: '4px',
+            },
+            '&::-webkit-scrollbar-thumb:hover': {
+              background: 'rgba(128, 128, 128, 0.8)',
+            },
+            '&::-webkit-scrollbar-track': {
+              background: 'transparent',
             },
           },
           body: {
             '&::-webkit-scrollbar': {
-              '&-thumb': {
-                borderRadius: '6px',
-              },
               height: '6px',
               width: '6px',
+            },
+            '&::-webkit-scrollbar-thumb': {
+              borderRadius: '6px',
             },
           },
         },

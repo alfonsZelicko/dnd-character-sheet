@@ -1,15 +1,15 @@
-import { IncDecButtonsProps, WrapperProps } from './types';
-import { Buttons } from './Buttons';
-import React from 'react';
-import { useAtomValue } from 'jotai';
-import { showIncDecButtonsAtom } from './atoms';
 import { Popover } from '@mui/material';
-import { WrapperPaperSx } from './styles';
 import Slider from '@mui/material/Slider';
+import { useAtomValue } from 'jotai';
+import React from 'react';
 import { mergeSx } from '../../../../utils';
+import { ShowIncDecButtonsAtom } from './atoms';
+import { Buttons } from './Buttons';
+import { WrapperPaperSx } from './styles';
+import { IncDecButtonsProps, WrapperProps } from './types';
 
 export const Wrapper = ({ children, anchorEl, setAnchorEl, sx = {} }: WrapperProps) => {
-  const showIncDecButtons = useAtomValue(showIncDecButtonsAtom);
+  const showIncDecButtons = useAtomValue(ShowIncDecButtonsAtom);
 
   return (
     <Popover
